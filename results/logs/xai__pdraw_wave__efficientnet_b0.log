@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe xai_benchmark.py --dtype pdraw_wave --model efficientnet_b0 --seed 42 --n-per-class 2 --probes --threads 2
+[xai] pdraw_wave__efficientnet_b0__s42: 1840 stability rows, 20 attribution rows

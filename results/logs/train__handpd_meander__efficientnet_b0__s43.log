@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_meander --model efficientnet_b0 --seed 43 --threads 2
+[train] handpd_meander efficientnet_b0 seed=43 arm=base fold=-1 val_auc_head=0.904 val_auc_ft=0.927 thr=0.50 (69.9s)

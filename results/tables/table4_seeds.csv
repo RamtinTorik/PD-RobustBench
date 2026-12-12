@@ -1,0 +1,9 @@
+dataset,model,PRS_P_mean,PRS_P_sd,clean_mean,clean_sd,n_seeds,n_conditions
+handpd_spiral,resnet50,76.7,0.8,0.9,0.01,3,40
+handpd_spiral,vgg16,76.2,0.9,0.822,0.018,3,40
+handpd_spiral,efficientnet_b0,74.9,1.9,0.897,0.015,3,40
+handpd_spiral,mobilenet_v3_large,79.8,3.1,0.861,0.032,3,40
+handpd_meander,resnet50,77.4,0.4,0.798,0.012,3,40
+handpd_meander,vgg16,76.4,3.2,0.816,0.021,3,40
+handpd_meander,efficientnet_b0,68.0,1.3,0.837,0.037,3,40
+handpd_meander,mobilenet_v3_large,72.5,3.3,0.794,0.01,3,40

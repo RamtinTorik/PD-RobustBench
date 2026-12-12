@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype pdraw_spiral --model efficientnet_b0 --arm aug --seed 42 --fold 0 --threads 2
+[train] pdraw_spiral efficientnet_b0 seed=42 arm=aug fold=0 val_auc_head=0.389 val_auc_ft=0.361 thr=0.05 (71.5s)

@@ -1,0 +1,524 @@
+[
+ {
+  "name": "train__handpd_meander__resnet50__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_meander__resnet50__s42.pt"
+ },
+ {
+  "name": "train__handpd_meander__resnet50__s43",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "43"
+  ],
+  "done": "checkpoints/handpd_meander__resnet50__s43.pt"
+ },
+ {
+  "name": "train__handpd_meander__resnet50__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_meander__resnet50__s44.pt"
+ },
+ {
+  "name": "bench__handpd_meander__resnet50__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__resnet50__s42__base.csv"
+ },
+ {
+  "name": "bench__handpd_meander__resnet50__s43",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "43",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__resnet50__s43__base.csv"
+ },
+ {
+  "name": "bench__handpd_meander__resnet50__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__resnet50__s44__base.csv"
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f0__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f1__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f2__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f3__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f4__s42.pt"
+ },
+ {
+  "name": "bench__pdraw_spiral__resnet50__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/pdraw_spiral__resnet50__s42__base.csv"
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f0__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f1__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f2__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f3__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f4__s42.pt"
+ },
+ {
+  "name": "bench__pdraw_wave__resnet50__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/pdraw_wave__resnet50__s42__base.csv"
+ },
+ {
+  "name": "train__handpd_meander__efficientnet_b0__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_meander__efficientnet_b0__s42.pt"
+ },
+ {
+  "name": "train__handpd_meander__efficientnet_b0__s43",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "43"
+  ],
+  "done": "checkpoints/handpd_meander__efficientnet_b0__s43.pt"
+ },
+ {
+  "name": "train__handpd_meander__efficientnet_b0__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_meander__efficientnet_b0__s44.pt"
+ },
+ {
+  "name": "bench__handpd_meander__efficientnet_b0__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__efficientnet_b0__s42__base.csv"
+ },
+ {
+  "name": "bench__handpd_meander__efficientnet_b0__s43",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "43",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__efficientnet_b0__s43__base.csv"
+ },
+ {
+  "name": "bench__handpd_meander__efficientnet_b0__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__efficientnet_b0__s44__base.csv"
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f0__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f1__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f2__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f3__s42.pt"
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f4__s42.pt"
+ },
+ {
+  "name": "bench__pdraw_spiral__efficientnet_b0__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/pdraw_spiral__efficientnet_b0__s42__base.csv"
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f0__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f1__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f2__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f3__s42.pt"
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f4__s42.pt"
+ },
+ {
+  "name": "bench__pdraw_wave__efficientnet_b0__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/pdraw_wave__efficientnet_b0__s42__base.csv"
+ }
+]

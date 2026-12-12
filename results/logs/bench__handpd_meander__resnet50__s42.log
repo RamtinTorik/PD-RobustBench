@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype handpd_meander --model resnet50 --seed 42 --probes --threads 2
+[bench] handpd_meander resnet50 s42 base: 93 conditions x 108 images in 13.1 min -> C:\ramtin-works\repo\results\bench\handpd_meander__resnet50__s42__base.csv

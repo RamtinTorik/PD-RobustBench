@@ -1,0 +1,278 @@
+[
+ {
+  "name": "train__handpd_spiral__vgg16__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__vgg16__s42.pt",
+  "w": 9.0
+ },
+ {
+  "name": "train__handpd_spiral__vgg16__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_spiral__vgg16__s44.pt",
+  "w": 9.0
+ },
+ {
+  "name": "train__pdraw_spiral__vgg16__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "vgg16",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__vgg16__f0__s42.pt",
+  "w": 4.5
+ },
+ {
+  "name": "train__pdraw_spiral__vgg16__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "vgg16",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__vgg16__f4__s42.pt",
+  "w": 4.5
+ },
+ {
+  "name": "train__pdraw_wave__vgg16__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "vgg16",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__vgg16__f3__s42.pt",
+  "w": 4.5
+ },
+ {
+  "name": "train__handpd_spiral__resnet50__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "resnet50",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_spiral__resnet50__s44.pt",
+  "w": 4.0
+ },
+ {
+  "name": "trainaug__pdraw_spiral__efficientnet_b0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--arm",
+   "aug",
+   "--seed",
+   "42",
+   "--fold",
+   "0"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f0__s42__aug.pt",
+  "w": 3.0
+ },
+ {
+  "name": "train__pdraw_spiral__resnet50__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__resnet50__f2__s42.pt",
+  "w": 2.0
+ },
+ {
+  "name": "train__pdraw_wave__resnet50__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__resnet50__f1__s42.pt",
+  "w": 2.0
+ },
+ {
+  "name": "train__handpd_spiral__efficientnet_b0__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__efficientnet_b0__s42.pt",
+  "w": 1.2
+ },
+ {
+  "name": "train__handpd_spiral__efficientnet_b0__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_spiral__efficientnet_b0__s44.pt",
+  "w": 1.2
+ },
+ {
+  "name": "train__handpd_spiral__mobilenet_v3_large__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__mobilenet_v3_large__s42.pt",
+  "w": 1.0
+ },
+ {
+  "name": "train__handpd_meander__mobilenet_v3_large__s43",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "43"
+  ],
+  "done": "checkpoints/handpd_meander__mobilenet_v3_large__s43.pt",
+  "w": 1.0
+ },
+ {
+  "name": "train__pdraw_spiral__efficientnet_b0__f2",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "2",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__efficientnet_b0__f2__s42.pt",
+  "w": 0.6
+ },
+ {
+  "name": "train__pdraw_wave__efficientnet_b0__f1",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--fold",
+   "1",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__efficientnet_b0__f1__s42.pt",
+  "w": 0.6
+ },
+ {
+  "name": "train__pdraw_spiral__mobilenet_v3_large__f0",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--fold",
+   "0",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__mobilenet_v3_large__f0__s42.pt",
+  "w": 0.5
+ },
+ {
+  "name": "train__pdraw_spiral__mobilenet_v3_large__f4",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--fold",
+   "4",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_spiral__mobilenet_v3_large__f4__s42.pt",
+  "w": 0.5
+ },
+ {
+  "name": "train__pdraw_wave__mobilenet_v3_large__f3",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "mobilenet_v3_large",
+   "--fold",
+   "3",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/pdraw_wave__mobilenet_v3_large__f3__s42.pt",
+  "w": 0.5
+ }
+]

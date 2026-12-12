@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype handpd_meander --model vgg16 --seed 42 --probes --threads 2
+[bench] handpd_meander vgg16 s42 base: 93 conditions x 108 images in 46.7 min -> C:\ramtin-works\repo\results\bench\handpd_meander__vgg16__s42__base.csv

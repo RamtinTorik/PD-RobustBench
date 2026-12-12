@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype pdraw_wave --model mobilenet_v3_large --fold 2 --seed 42 --threads 2
+[train] pdraw_wave mobilenet_v3_large seed=42 arm=base fold=2 val_auc_head=0.972 val_auc_ft=1.000 thr=0.55 (10.7s)

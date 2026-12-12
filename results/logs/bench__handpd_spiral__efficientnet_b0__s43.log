@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype handpd_spiral --model efficientnet_b0 --seed 43 --suite core --threads 2
+[bench] handpd_spiral efficientnet_b0 s43 base: 41 conditions x 108 images in 1.6 min -> C:\ramtin-works\repo\results\bench\handpd_spiral__efficientnet_b0__s43__base.csv

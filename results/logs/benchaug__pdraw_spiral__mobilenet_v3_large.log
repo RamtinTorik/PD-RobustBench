@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype pdraw_spiral --model mobilenet_v3_large --seed 42 --arm aug --suite core --threads 2
+[bench] pdraw_spiral mobilenet_v3_large s42 aug: 41 conditions x 30 images in 0.2 min -> C:\ramtin-works\repo\results\bench\pdraw_spiral__mobilenet_v3_large__s42__aug.csv

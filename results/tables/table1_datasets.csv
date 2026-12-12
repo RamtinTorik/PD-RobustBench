@@ -1,0 +1,5 @@
+dataset,n_train_images,n_test_images,n_train_groups,n_test_groups,n_shared_groups,shared_fraction_of_test
+handpd_meander,260,108,65,27,0,0.0
+handpd_spiral,260,108,65,27,0,0.0
+pdraw_spiral,72,30,28,25,25,1.0
+pdraw_wave,72,30,28,24,24,1.0

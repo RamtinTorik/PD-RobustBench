@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_meander --model vgg16 --seed 43 --threads 2
+[train] handpd_meander vgg16 seed=43 arm=base fold=-1 val_auc_head=0.881 val_auc_ft=0.900 thr=0.55 (745.7s)

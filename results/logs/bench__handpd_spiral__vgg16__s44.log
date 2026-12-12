@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype handpd_spiral --model vgg16 --seed 44 --suite core --threads 2
+[bench] handpd_spiral vgg16 s44 base: 41 conditions x 108 images in 16.3 min -> C:\ramtin-works\repo\results\bench\handpd_spiral__vgg16__s44__base.csv

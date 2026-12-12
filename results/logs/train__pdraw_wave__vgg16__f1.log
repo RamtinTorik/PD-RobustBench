@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype pdraw_wave --model vgg16 --fold 1 --seed 42 --threads 2
+[train] pdraw_wave vgg16 seed=42 arm=base fold=1 val_auc_head=0.417 val_auc_ft=0.528 thr=0.45 (124.2s)

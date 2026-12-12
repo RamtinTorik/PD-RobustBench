@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype pdraw_spiral --model vgg16 --fold 1 --seed 42 --threads 2
+[train] pdraw_spiral vgg16 seed=42 arm=base fold=1 val_auc_head=0.472 val_auc_ft=0.750 thr=0.05 (175.1s)

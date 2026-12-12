@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype pdraw_wave --model resnet50 --fold 4 --seed 42 --threads 2
+[train] pdraw_wave resnet50 seed=42 arm=base fold=4 val_auc_head=1.000 val_auc_ft=1.000 thr=0.55 (37.3s)

@@ -6,6 +6,14 @@ data/*.zip
 # Trained model weights are too large for a regular GitHub repository.
 checkpoints/*.pt
 
+# Per-image probability dumps. These ARE committed: analyze.py rebuilds every
+# table and every number in the manuscript from them, without retraining.
+# (They are small - a few MB in total - so there is no reason to withhold them.)
+!results/predictions/*.npz
+
+# Results of the previous version of the benchmark, kept locally for traceability.
+results/v1_archive/
+
 # Generated Grad-CAM arrays are reproducible and exceed repository needs.
 xai_outputs/
 
@@ -26,3 +34,7 @@ venv/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Local model-weight caches (large, reproducible from the code)
+checkpoints/
+checkpoints_old/

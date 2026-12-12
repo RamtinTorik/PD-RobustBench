@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe xai_benchmark.py --dtype handpd_meander --model vgg16 --seed 42 --n-per-class 10 --probes --threads 2
+[xai] handpd_meander__vgg16__s42: 1840 stability rows, 20 attribution rows

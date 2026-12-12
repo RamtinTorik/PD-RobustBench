@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_spiral --model efficientnet_b0 --arm aug --seed 42 --threads 2
+[train] handpd_spiral efficientnet_b0 seed=42 arm=aug fold=-1 val_auc_head=0.969 val_auc_ft=0.960 thr=0.60 (231.7s)

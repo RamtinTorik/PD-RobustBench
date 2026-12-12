@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_spiral --model mobilenet_v3_large --arm aug --seed 42 --threads 2
+[train] handpd_spiral mobilenet_v3_large seed=42 arm=aug fold=-1 val_auc_head=0.950 val_auc_ft=0.975 thr=0.55 (87.0s)

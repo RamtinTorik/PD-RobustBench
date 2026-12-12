@@ -1,0 +1,50 @@
+[
+ {
+  "name": "benchaugfull__pdraw_spiral__resnet50",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--arm",
+   "aug"
+  ],
+  "done": "results/bench/pdraw_spiral__resnet50__s42__aug.csv",
+  "w": 4.0
+ },
+ {
+  "name": "benchaugfull__pdraw_spiral__efficientnet_b0",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--arm",
+   "aug"
+  ],
+  "done": "results/bench/pdraw_spiral__efficientnet_b0__s42__aug.csv",
+  "w": 1.2
+ },
+ {
+  "name": "benchaugfull__pdraw_spiral__mobilenet_v3_large",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--arm",
+   "aug"
+  ],
+  "done": "results/bench/pdraw_spiral__mobilenet_v3_large__s42__aug.csv",
+  "w": 1.0
+ }
+]

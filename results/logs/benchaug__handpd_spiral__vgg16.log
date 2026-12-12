@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe run_benchmark.py --dtype handpd_spiral --model vgg16 --seed 42 --arm aug --suite core --threads 2
+no checkpoints for handpd_spiral/vgg16/s42/aug

@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_meander --model mobilenet_v3_large --seed 43 --threads 2
+[train] handpd_meander mobilenet_v3_large seed=43 arm=base fold=-1 val_auc_head=0.894 val_auc_ft=0.925 thr=0.65 (70.2s)

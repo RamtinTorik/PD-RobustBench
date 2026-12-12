@@ -1,0 +1,70 @@
+[
+ {
+  "name": "xai__pdraw_wave__vgg16",
+  "args": [
+   "xai_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "vgg16",
+   "--seed",
+   "42",
+   "--n-per-class",
+   "2",
+   "--probes"
+  ],
+  "done": "results/xai/stability_pdraw_wave__vgg16__s42.csv",
+  "w": 9.0
+ },
+ {
+  "name": "xai__pdraw_wave__resnet50",
+  "args": [
+   "xai_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--n-per-class",
+   "2",
+   "--probes"
+  ],
+  "done": "results/xai/stability_pdraw_wave__resnet50__s42.csv",
+  "w": 4.0
+ },
+ {
+  "name": "xai__pdraw_wave__efficientnet_b0",
+  "args": [
+   "xai_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--n-per-class",
+   "2",
+   "--probes"
+  ],
+  "done": "results/xai/stability_pdraw_wave__efficientnet_b0__s42.csv",
+  "w": 1.2
+ },
+ {
+  "name": "xai__pdraw_wave__mobilenet_v3_large",
+  "args": [
+   "xai_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--n-per-class",
+   "2",
+   "--probes"
+  ],
+  "done": "results/xai/stability_pdraw_wave__mobilenet_v3_large__s42.csv",
+  "w": 1.0
+ }
+]

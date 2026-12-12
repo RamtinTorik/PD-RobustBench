@@ -1,0 +1,2 @@
+C:\Users\ramti\AppData\Local\Programs\Python\Python310\python.exe train.py --dtype handpd_spiral --model resnet50 --arm aug --seed 42 --threads 2
+[train] handpd_spiral resnet50 seed=42 arm=aug fold=-1 val_auc_head=0.946 val_auc_ft=0.952 thr=0.95 (947.8s)

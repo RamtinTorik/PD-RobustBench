@@ -1,0 +1,159 @@
+[
+ {
+  "name": "bench__handpd_meander__vgg16__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "vgg16",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__vgg16__s42__base.csv",
+  "w": 27.0
+ },
+ {
+  "name": "bench__handpd_meander__vgg16__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "vgg16",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__vgg16__s44__base.csv",
+  "w": 12.6
+ },
+ {
+  "name": "bench__handpd_meander__resnet50__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__resnet50__s42__base.csv",
+  "w": 12.0
+ },
+ {
+  "name": "bench__handpd_meander__resnet50__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "resnet50",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__resnet50__s44__base.csv",
+  "w": 5.6
+ },
+ {
+  "name": "bench__pdraw_wave__efficientnet_b0__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_wave",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/pdraw_wave__efficientnet_b0__s42__base.csv",
+  "w": 3.5999999999999996
+ },
+ {
+  "name": "bench__handpd_meander__efficientnet_b0__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__efficientnet_b0__s42__base.csv",
+  "w": 3.5999999999999996
+ },
+ {
+  "name": "bench__handpd_meander__mobilenet_v3_large__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_meander__mobilenet_v3_large__s42__base.csv",
+  "w": 3.0
+ },
+ {
+  "name": "bench__handpd_meander__efficientnet_b0__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_meander",
+   "--model",
+   "efficientnet_b0",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_meander__efficientnet_b0__s44__base.csv",
+  "w": 1.68
+ },
+ {
+  "name": "bench__handpd_spiral__mobilenet_v3_large__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s44__base.csv",
+  "w": 1.4
+ },
+ {
+  "name": "benchaug__handpd_spiral__mobilenet_v3_large",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--arm",
+   "aug",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s42__aug.csv",
+  "w": 1.4
+ }
+]

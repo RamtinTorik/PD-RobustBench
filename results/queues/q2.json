@@ -1,0 +1,266 @@
+[
+ {
+  "name": "train__handpd_spiral__vgg16__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__vgg16__s42.pt"
+ },
+ {
+  "name": "train__handpd_spiral__vgg16__s43",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "43"
+  ],
+  "done": "checkpoints/handpd_spiral__vgg16__s43.pt"
+ },
+ {
+  "name": "train__handpd_spiral__vgg16__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_spiral__vgg16__s44.pt"
+ },
+ {
+  "name": "bench__handpd_spiral__vgg16__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_spiral__vgg16__s42__base.csv"
+ },
+ {
+  "name": "bench__handpd_spiral__vgg16__s43",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "43",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__vgg16__s43__base.csv"
+ },
+ {
+  "name": "bench__handpd_spiral__vgg16__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "vgg16",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__vgg16__s44__base.csv"
+ },
+ {
+  "name": "trainaug__handpd_spiral__resnet50",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "resnet50",
+   "--arm",
+   "aug",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__resnet50__s42__aug.pt"
+ },
+ {
+  "name": "benchaug__handpd_spiral__resnet50",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "resnet50",
+   "--seed",
+   "42",
+   "--arm",
+   "aug",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__resnet50__s42__aug.csv"
+ },
+ {
+  "name": "train__handpd_spiral__mobilenet_v3_large__s42",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__mobilenet_v3_large__s42.pt"
+ },
+ {
+  "name": "train__handpd_spiral__mobilenet_v3_large__s43",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "43"
+  ],
+  "done": "checkpoints/handpd_spiral__mobilenet_v3_large__s43.pt"
+ },
+ {
+  "name": "train__handpd_spiral__mobilenet_v3_large__s44",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "44"
+  ],
+  "done": "checkpoints/handpd_spiral__mobilenet_v3_large__s44.pt"
+ },
+ {
+  "name": "bench__handpd_spiral__mobilenet_v3_large__s42",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--probes"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s42__base.csv"
+ },
+ {
+  "name": "bench__handpd_spiral__mobilenet_v3_large__s43",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "43",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s43__base.csv"
+ },
+ {
+  "name": "bench__handpd_spiral__mobilenet_v3_large__s44",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "44",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s44__base.csv"
+ },
+ {
+  "name": "trainaug__pdraw_spiral__mobilenet_v3_large",
+  "args": [
+   "train.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--arm",
+   "aug",
+   "--seed",
+   "42",
+   "--fold",
+   "0"
+  ],
+  "done": "checkpoints/pdraw_spiral__mobilenet_v3_large__f0__s42__aug.pt"
+ },
+ {
+  "name": "benchaug__pdraw_spiral__mobilenet_v3_large",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "pdraw_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--arm",
+   "aug",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/pdraw_spiral__mobilenet_v3_large__s42__aug.csv"
+ },
+ {
+  "name": "trainaug__handpd_spiral__mobilenet_v3_large",
+  "args": [
+   "train.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--arm",
+   "aug",
+   "--seed",
+   "42"
+  ],
+  "done": "checkpoints/handpd_spiral__mobilenet_v3_large__s42__aug.pt"
+ },
+ {
+  "name": "benchaug__handpd_spiral__mobilenet_v3_large",
+  "args": [
+   "run_benchmark.py",
+   "--dtype",
+   "handpd_spiral",
+   "--model",
+   "mobilenet_v3_large",
+   "--seed",
+   "42",
+   "--arm",
+   "aug",
+   "--suite",
+   "core"
+  ],
+  "done": "results/bench/handpd_spiral__mobilenet_v3_large__s42__aug.csv"
+ }
+]

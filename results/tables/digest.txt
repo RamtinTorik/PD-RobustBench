@@ -1,0 +1,187 @@
+
+== Table 1. Dataset and split characteristics
+  HandPD-meander   train  260 (65 groups) | test  108 (27 groups) | shared groups 0 (0% of test)
+  HandPD-spiral    train  260 (65 groups) | test  108 (27 groups) | shared groups 0 (0% of test)
+  PDRAW-spiral     train   72 (28 groups) | test   30 (25 groups) | shared groups 25 (100% of test)
+  PDRAW-wave       train   72 (28 groups) | test   30 (24 groups) | shared groups 24 (100% of test)
+handpd_meander   train:  260 images,  65 subject-groups (208 PD / 52 healthy)
+handpd_meander   test :  108 images,  27 subject-groups (88 PD / 20 healthy)
+handpd_spiral    train:  260 images,  65 subject-groups (208 PD / 52 healthy)
+handpd_spiral    test :  108 images,  27 subject-groups (88 PD / 20 healthy)
+pdraw_spiral     train:   72 images,  28 subject-groups (36 PD / 36 healthy)
+pdraw_spiral     test :   30 images,  25 subject-groups (15 PD / 15 healthy)
+pdraw_wave       train:   72 images,  28 subject-groups (36 PD / 36 healthy)
+pdraw_wave       test :   30 images,  24 subject-groups (15 PD / 15 healthy)
+
+== Table 3. Clean performance (subject-level cluster bootstrap CI)
+  PDRAW-spiral     ResNet50           BalAcc 0.765 [0.622, 0.874] AUC 0.873 (n=102, 16 subjects)
+  PDRAW-spiral     VGG16              BalAcc 0.490 [0.280, 0.720] AUC 0.729 (n=102, 16 subjects)
+  PDRAW-spiral     EfficientNet-B0    BalAcc 0.569 [0.396, 0.760] AUC 0.767 (n=102, 16 subjects)
+  PDRAW-spiral     MobileNetV3-Large  BalAcc 0.706 [0.557, 0.845] AUC 0.865 (n=102, 16 subjects)
+  PDRAW-wave       ResNet50           BalAcc 0.755 [0.538, 0.911] AUC 0.901 (n=102, 16 subjects)
+  PDRAW-wave       VGG16              BalAcc 0.735 [0.590, 0.862] AUC 0.765 (n=102, 16 subjects)
+  PDRAW-wave       EfficientNet-B0    BalAcc 0.794 [0.652, 0.910] AUC 0.896 (n=102, 16 subjects)
+  PDRAW-wave       MobileNetV3-Large  BalAcc 0.686 [0.491, 0.865] AUC 0.912 (n=102, 16 subjects)
+  HandPD-spiral    ResNet50           BalAcc 0.912 [0.838, 0.967] AUC 0.974 (n=108, 27 subjects)
+  HandPD-spiral    VGG16              BalAcc 0.843 [0.690, 0.967] AUC 0.934 (n=108, 27 subjects)
+  HandPD-spiral    EfficientNet-B0    BalAcc 0.886 [0.793, 0.958] AUC 0.981 (n=108, 27 subjects)
+  HandPD-spiral    MobileNetV3-Large  BalAcc 0.843 [0.673, 0.966] AUC 0.922 (n=108, 27 subjects)
+  HandPD-meander   ResNet50           BalAcc 0.815 [0.578, 0.960] AUC 0.891 (n=108, 27 subjects)
+  HandPD-meander   VGG16              BalAcc 0.826 [0.589, 0.971] AUC 0.874 (n=108, 27 subjects)
+  HandPD-meander   EfficientNet-B0    BalAcc 0.803 [0.571, 0.948] AUC 0.832 (n=108, 27 subjects)
+  HandPD-meander   MobileNetV3-Large  BalAcc 0.809 [0.578, 0.957] AUC 0.825 (n=108, 27 subjects)
+
+== Table 5. Absolute balanced accuracy retained, per family (seed 42)
+dataset             handpd_meander  handpd_spiral  pdraw_spiral  pdraw_wave
+family                                                                     
+binarization_shift           0.745          0.759         0.629       0.674
+broken_strokes               0.799          0.813         0.631       0.715
+contrast_reduction           0.781          0.800         0.624       0.757
+gaussian_blur                0.690          0.694         0.581       0.677
+gaussian_noise               0.716          0.753         0.587       0.716
+impulse_noise                0.735          0.678         0.602       0.672
+jpeg                         0.646          0.705         0.582       0.657
+low_resolution               0.607          0.604         0.582       0.575
+paper_texture                0.766          0.838         0.577       0.740
+perspective                  0.701          0.774         0.629       0.708
+rotation                     0.618          0.743         0.631       0.637
+shadow                       0.829          0.810         0.608       0.702
+shear                        0.707          0.772         0.652       0.692
+speckle_noise                0.698          0.721         0.593       0.690
+stroke_thickening            0.719          0.636         0.540       0.571
+stroke_thinning              0.663          0.570         0.542       0.516
+underexposure                0.825          0.837         0.617       0.723
+zoom_crop                    0.714          0.708         0.637       0.730
+
+== Table 7. Grad-CAM stability, aligned vs unaligned (mean Spearman)
+                              spearman_aligned  spearman_unaligned
+family             kind                                           
+binarization_shift pixel                 0.878               0.878
+broken_strokes     pixel                 0.900               0.900
+contrast_reduction pixel                 0.821               0.821
+gaussian_blur      pixel                 0.630               0.630
+gaussian_noise     pixel                 0.721               0.721
+impulse_noise      pixel                 0.567               0.567
+jpeg               pixel                 0.644               0.644
+low_resolution     pixel                 0.473               0.473
+mirror             pixel                 0.303               0.303
+paper_texture      pixel                 0.833               0.833
+perspective        geometric             0.688               0.690
+rotation           geometric             0.532               0.504
+rotation_neg       geometric             0.444               0.370
+shadow             pixel                 0.787               0.787
+shear              geometric             0.675               0.664
+speckle_noise      pixel                 0.669               0.669
+stroke_thickening  pixel                 0.464               0.464
+stroke_thinning    pixel                 0.350               0.350
+underexposure      pixel                 0.818               0.818
+zoom_crop          geometric             0.534               0.522
+  geometric families: aligned 0.575 vs unaligned 0.550
+
+== Table 6. Predictive robustness (PRS-P), explanation stability, composite
+       dataset              model  clean_bacc  PRS_P  PRS_P_lo  PRS_P_hi  expl_stability  PRS_C  rank_PRSP
+  pdraw_spiral           resnet50        0.76   69.3      56.7      79.7            0.71   69.8        1.0
+  pdraw_spiral              vgg16        0.49   49.7      30.7      69.7            0.62   52.6        4.0
+  pdraw_spiral    efficientnet_b0        0.57   58.6      45.9      71.1            0.69   62.1        3.0
+  pdraw_spiral mobilenet_v3_large        0.71   63.3      49.8      75.4            0.65   64.5        2.0
+    pdraw_wave           resnet50        0.76   67.3      50.9      81.2            0.63   68.5        2.0
+    pdraw_wave              vgg16        0.74   67.0      57.0      76.4            0.63   66.6        3.0
+    pdraw_wave    efficientnet_b0        0.79   72.4      60.5      82.5            0.72   72.3        1.0
+    pdraw_wave mobilenet_v3_large        0.69   63.3      49.1      75.8            0.70   66.3        4.0
+ handpd_spiral           resnet50        0.91   70.9      65.4      76.4            0.70   72.9        4.0
+ handpd_spiral              vgg16        0.84   73.9      64.2      82.2            0.62   70.7        2.0
+ handpd_spiral    efficientnet_b0        0.89   71.8      66.6      76.5            0.57   67.2        3.0
+ handpd_spiral mobilenet_v3_large        0.84   77.0      64.1      86.9            0.73   77.8        1.0
+handpd_meander           resnet50        0.82   75.4      58.4      87.0            0.52   73.6        2.0
+handpd_meander              vgg16        0.83   75.8      55.8      88.7            0.74   77.1        1.0
+handpd_meander    efficientnet_b0        0.80   68.4      54.1      78.0            0.64   65.7        3.0
+handpd_meander mobilenet_v3_large        0.81   68.4      52.0      79.6            0.78   69.1        3.0
+
+== Table 4. Seed variability (HandPD, 3 seeds)
+       dataset              model  PRS_P_mean  PRS_P_sd  clean_mean  clean_sd  n_seeds  n_conditions
+ handpd_spiral           resnet50        76.7       0.8        0.90      0.01        3            40
+ handpd_spiral              vgg16        76.2       0.9        0.82      0.02        3            40
+ handpd_spiral    efficientnet_b0        74.9       1.9        0.90      0.02        3            40
+ handpd_spiral mobilenet_v3_large        79.8       3.1        0.86      0.03        3            40
+handpd_meander           resnet50        77.4       0.4        0.80      0.01        3            40
+handpd_meander              vgg16        76.4       3.2        0.82      0.02        3            40
+handpd_meander    efficientnet_b0        68.0       1.3        0.84      0.04        3            40
+handpd_meander mobilenet_v3_large        72.5       3.3        0.79      0.01        3            40
+
+== Table 11. Paired subject-bootstrap comparisons of PRS-P (Holm-corrected)
+  24 pairs, 3 significant at 0.05 after Holm
+       dataset            model_a            model_b  delta_PRSP    lo   hi  p_raw  p_holm
+handpd_meander mobilenet_v3_large           resnet50        -6.9  -9.9 -3.7  0.000   0.000
+handpd_meander    efficientnet_b0           resnet50        -6.9 -10.4 -3.2  0.002   0.010
+handpd_meander mobilenet_v3_large              vgg16        -7.3 -11.8 -2.5  0.004   0.016
+handpd_meander    efficientnet_b0              vgg16        -7.3 -11.9 -1.2  0.026   0.078
+handpd_meander           resnet50              vgg16        -0.4  -4.5  4.1  0.840   1.000
+handpd_meander    efficientnet_b0 mobilenet_v3_large         0.0  -2.7  2.8  0.996   1.000
+ handpd_spiral mobilenet_v3_large              vgg16         3.1  -0.7  6.1  0.110   0.660
+ handpd_spiral mobilenet_v3_large           resnet50         6.2  -4.0 13.7  0.176   0.880
+ handpd_spiral    efficientnet_b0 mobilenet_v3_large        -5.2 -12.2  4.5  0.246   0.984
+ handpd_spiral           resnet50              vgg16        -3.1  -8.6  3.5  0.298   0.984
+ handpd_spiral    efficientnet_b0              vgg16        -2.1  -7.8  4.7  0.484   0.984
+ handpd_spiral    efficientnet_b0           resnet50         1.0  -3.7  6.6  0.712   0.984
+  PDRAW-spiral     Kendall tau over 2000 Dirichlet weights: 0.91 [0.67, 1.00]
+  PDRAW-wave       Kendall tau over 2000 Dirichlet weights: 0.76 [0.67, 1.00]
+  HandPD-spiral    Kendall tau over 2000 Dirichlet weights: 0.97 [0.67, 1.00]
+  HandPD-meander   Kendall tau over 2000 Dirichlet weights: 0.71 [0.33, 1.00]
+
+== Table 12. Rank stability under Dirichlet-sampled weights
+       dataset              model  PRS_C_ref  rank_ref  prob_top1  mean_rank  rank_p05  rank_p95  tau_mean  tau_p05  tau_p95
+  pdraw_spiral           resnet50       69.8         1       1.00       0.00         0         0      0.91     0.67      1.0
+  pdraw_spiral              vgg16       52.6         4       0.00       3.00         3         3      0.91     0.67      1.0
+  pdraw_spiral    efficientnet_b0       62.1         3       0.00       1.73         1         2      0.91     0.67      1.0
+  pdraw_spiral mobilenet_v3_large       64.5         2       0.00       1.27         1         2      0.91     0.67      1.0
+    pdraw_wave           resnet50       68.5         2       0.00       1.40         1         2      0.76     0.67      1.0
+    pdraw_wave              vgg16       66.6         3       0.00       2.69         2         3      0.76     0.67      1.0
+    pdraw_wave    efficientnet_b0       72.3         1       1.00       0.00         0         0      0.76     0.67      1.0
+    pdraw_wave mobilenet_v3_large       66.3         4       0.00       1.91         1         3      0.76     0.67      1.0
+ handpd_spiral           resnet50       72.9         2       0.00       1.08         1         2      0.97     0.67      1.0
+ handpd_spiral              vgg16       70.7         3       0.00       1.92         1         2      0.97     0.67      1.0
+ handpd_spiral    efficientnet_b0       67.2         4       0.00       2.99         3         3      0.97     0.67      1.0
+ handpd_spiral mobilenet_v3_large       77.8         1       1.00       0.00         0         0      0.97     0.67      1.0
+handpd_meander           resnet50       73.6         2       0.14       1.52         0         3      0.71     0.33      1.0
+handpd_meander              vgg16       77.1         1       0.80       0.19         0         1      0.71     0.33      1.0
+handpd_meander    efficientnet_b0       65.7         4       0.00       2.78         2         3      0.71     0.33      1.0
+handpd_meander mobilenet_v3_large       69.1         3       0.05       1.50         1         2      0.71     0.33      1.0
+
+== Table 8. Where the evidence sits (clean Grad-CAM)
+       dataset              model  mass_inner  mass_mid  mass_outer  mass_ink  ink_area_frac  ink_enrichment  ink_top_frac  ink_top_enrichment  thickness_bias  cam_rand_spearman  delta_top  delta_random  faithfulness_gap
+  pdraw_spiral           resnet50       0.019     0.038       0.017     0.074          0.074            0.98         0.069                1.03           0.004             -0.068     -0.120         0.004            -0.124
+  pdraw_spiral              vgg16       0.010     0.013       0.015     0.038          0.074            0.50         0.003                0.04           0.005             -0.071      0.003         0.020            -0.016
+  pdraw_spiral    efficientnet_b0       0.011     0.022       0.027     0.059          0.074            0.73         0.051                0.59           0.009             -0.174     -0.085         0.081            -0.166
+  pdraw_spiral mobilenet_v3_large       0.011     0.034       0.036     0.082          0.074            1.11         0.102                1.50           0.002             -0.218      0.074        -0.029             0.103
+    pdraw_wave           resnet50       0.029     0.029       0.009     0.066          0.071            0.93         0.037                0.52          -0.008             -0.078     -0.057         0.047            -0.104
+    pdraw_wave              vgg16       0.011     0.024       0.017     0.052          0.071            0.71         0.031                0.39           0.029             -0.141      0.043         0.021             0.023
+    pdraw_wave    efficientnet_b0       0.009     0.026       0.014     0.049          0.071            0.67         0.029                0.40           0.024             -0.269     -0.010         0.052            -0.062
+    pdraw_wave mobilenet_v3_large       0.013     0.036       0.014     0.063          0.071            0.87         0.098                1.30           0.029              0.056      0.142         0.005             0.137
+ handpd_spiral           resnet50       0.011     0.045       0.026     0.082          0.112            0.72         0.082                0.71           0.016             -0.022     -0.055        -0.187             0.133
+ handpd_spiral              vgg16       0.015     0.020       0.062     0.097          0.112            0.86         0.205                1.84           0.028              0.023      0.137         0.114             0.023
+ handpd_spiral    efficientnet_b0       0.008     0.043       0.074     0.125          0.112            1.12         0.168                1.51           0.005              0.151     -0.147        -0.441             0.293
+ handpd_spiral mobilenet_v3_large       0.007     0.030       0.046     0.083          0.112            0.73         0.107                0.91          -0.023             -0.223      0.088        -0.113             0.201
+handpd_meander           resnet50       0.037     0.058       0.014     0.109          0.118            0.92         0.089                0.76           0.002              0.061      0.051        -0.041             0.092
+handpd_meander              vgg16       0.052     0.047       0.006     0.105          0.118            0.90         0.051                0.44          -0.010              0.201      0.205         0.539            -0.334
+handpd_meander    efficientnet_b0       0.023     0.091       0.009     0.123          0.118            1.04         0.195                1.65           0.002              0.030      0.191         0.011             0.181
+handpd_meander mobilenet_v3_large       0.067     0.031       0.005     0.103          0.118            0.88         0.125                1.08          -0.024              0.470     -0.141        -0.117            -0.024
+
+== Table 9. Augmentation control (mean balanced accuracy)
+arm                            aug   base
+dataset       family                     
+handpd_spiral gaussian_blur  0.746  0.709
+              jpeg           0.704  0.695
+              perspective    0.761  0.774
+              rotation       0.768  0.743
+              shear          0.765  0.763
+pdraw_spiral  gaussian_blur  0.643  0.599
+              jpeg           0.693  0.586
+              perspective    0.695  0.677
+              rotation       0.714  0.703
+              shear          0.715  0.754
+
+== Table 10. Invariance probes
+               mean    min    max
+probe                            
+mirror       -0.002 -0.080  0.039
+rotation_neg -0.143 -0.264 -0.020
