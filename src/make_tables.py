@@ -203,7 +203,9 @@ def t6():
     d["PRS-P [95% CI]"] = [f"{a:.1f} [{b:.1f}, {c:.1f}]"
                            for a, b, c in zip(d.PRS_P, d.PRS_P_lo, d.PRS_P_hi)]
     out = d[["dataset", "model", "clean_bacc", "PRS-P [95% CI]",
-             "expl_stability", "PRS_C", "rank_PRSP"]]
+             "expl_stability", "PRS_C", "rank_PRSP"]].copy()
+    out["PRS_C"] = [f"{v:.1f}" for v in d.PRS_C]
+    out["rank_PRSP"] = [f"{int(v)}" for v in d.rank_PRSP]
     out.columns = ["Configuration", "Model", "Clean BalAcc", "PRS-P [95% CI]",
                    "ES (aligned rho)", "PRS-C", "Rank"]
     for _, r in out.iterrows():
@@ -346,7 +348,8 @@ def t11():
     d["PRS-P difference [95% CI]"] = [f"{a:+.1f} [{b:+.1f}, {c:+.1f}]"
                                       for a, b, c in zip(d.delta_PRSP, d.lo, d.hi)]
     out = d[["dataset", "model_a", "model_b", "PRS-P difference [95% CI]",
-             "p_holm"]]
+             "p_holm"]].copy()
+    out["p_holm"] = ["<0.001" if v < 0.001 else f"{v:.3f}" for v in d.p_holm]
     out.columns = ["Configuration", "Model A", "Model B",
                    "PRS-P difference A-B [95% CI]", "p (Holm)"]
     sig = d[d.p_holm < 0.05]
@@ -369,7 +372,11 @@ def t12():
     d["dataset"] = d.dataset.map(lab)
     d["model"] = d.model.map(mlab)
     out = d[["dataset", "model", "PRS_C_ref", "rank_ref", "prob_top1",
-             "mean_rank", "rank_p05", "rank_p95"]]
+             "mean_rank", "rank_p05", "rank_p95"]].copy()
+    out["PRS_C_ref"] = [f"{v:.1f}" for v in d.PRS_C_ref]
+    out["rank_ref"] = [f"{int(v)}" for v in d.rank_ref]
+    out["rank_p05"] = [f"{int(v)}" for v in d.rank_p05]
+    out["rank_p95"] = [f"{int(v)}" for v in d.rank_p95]
     out.columns = ["Configuration", "Model", "PRS-C (reference weights)",
                    "Rank", "P(rank 1)", "Mean rank", "5th pct", "95th pct"]
     fact("dirichlet_prob_top1_max", f"{d.prob_top1.max():.2f}")

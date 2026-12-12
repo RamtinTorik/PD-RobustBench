@@ -397,13 +397,15 @@ def table_dirichlet():
         ref = np.array([composite_score(bacc[i], f1[i], es[i]) for i in range(len(names))])
         order = np.argsort(-ref)
         for i, m in enumerate(names):
+            # rank_stability() returns 0-based ranks; the reference rank is
+            # 1-based, so shift the sampled ranks to match it
             rows.append({"dataset": dtype, "model": m,
                          "PRS_C_ref": round(ref[i], 1),
                          "rank_ref": int(list(order).index(i) + 1),
                          "prob_top1": round(float(res["prob_top1"][i]), 3),
-                         "mean_rank": round(float(res["mean_rank"][i]), 2),
-                         "rank_p05": int(res["rank_p05"][i]),
-                         "rank_p95": int(res["rank_p95"][i]),
+                         "mean_rank": round(float(res["mean_rank"][i]) + 1, 2),
+                         "rank_p05": int(res["rank_p05"][i]) + 1,
+                         "rank_p95": int(res["rank_p95"][i]) + 1,
                          "tau_mean": round(float(res["tau_mean"]), 3),
                          "tau_p05": round(float(res["tau_p05"]), 3),
                          "tau_p95": round(float(res["tau_p95"]), 3)})

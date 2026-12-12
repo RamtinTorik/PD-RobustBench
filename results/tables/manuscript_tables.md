@@ -103,22 +103,22 @@
 
 | Configuration | Model | Clean BalAcc | PRS-P [95% CI] | ES (aligned rho) | PRS-C | Rank |
 |---|---|---|---|---|---|---|
-| PDRAW-spiral | ResNet50 | 0.765 | 69.3 [56.7, 79.7] | 0.706 | 69.800 | 1.000 |
-| PDRAW-spiral | VGG16 | 0.490 | 49.7 [30.7, 69.7] | 0.617 | 52.600 | 4.000 |
-| PDRAW-spiral | EfficientNet-B0 | 0.569 | 58.6 [45.9, 71.1] | 0.694 | 62.100 | 3.000 |
-| PDRAW-spiral | MobileNetV3-Large | 0.706 | 63.3 [49.8, 75.4] | 0.654 | 64.500 | 2.000 |
-| PDRAW-wave | ResNet50 | 0.755 | 67.3 [50.9, 81.2] | 0.633 | 68.500 | 2.000 |
-| PDRAW-wave | VGG16 | 0.735 | 67.0 [57.0, 76.4] | 0.631 | 66.600 | 3.000 |
-| PDRAW-wave | EfficientNet-B0 | 0.794 | 72.4 [60.5, 82.5] | 0.720 | 72.300 | 1.000 |
-| PDRAW-wave | MobileNetV3-Large | 0.686 | 63.3 [49.1, 75.8] | 0.702 | 66.300 | 4.000 |
-| HandPD-spiral | ResNet50 | 0.912 | 70.9 [65.4, 76.4] | 0.697 | 72.900 | 4.000 |
-| HandPD-spiral | VGG16 | 0.843 | 73.9 [64.2, 82.2] | 0.621 | 70.700 | 2.000 |
-| HandPD-spiral | EfficientNet-B0 | 0.886 | 71.8 [66.6, 76.5] | 0.567 | 67.200 | 3.000 |
-| HandPD-spiral | MobileNetV3-Large | 0.843 | 77.0 [64.1, 86.9] | 0.733 | 77.800 | 1.000 |
-| HandPD-meander | ResNet50 | 0.815 | 75.4 [58.4, 87.0] | 0.521 | 73.600 | 2.000 |
-| HandPD-meander | VGG16 | 0.826 | 75.8 [55.8, 88.7] | 0.745 | 77.100 | 1.000 |
-| HandPD-meander | EfficientNet-B0 | 0.803 | 68.4 [54.1, 78.0] | 0.636 | 65.700 | 3.000 |
-| HandPD-meander | MobileNetV3-Large | 0.809 | 68.4 [52.0, 79.6] | 0.775 | 69.100 | 3.000 |
+| PDRAW-spiral | ResNet50 | 0.765 | 69.3 [56.7, 79.7] | 0.706 | 69.8 | 1 |
+| PDRAW-spiral | VGG16 | 0.490 | 49.7 [30.7, 69.7] | 0.617 | 52.6 | 4 |
+| PDRAW-spiral | EfficientNet-B0 | 0.569 | 58.6 [45.9, 71.1] | 0.694 | 62.1 | 3 |
+| PDRAW-spiral | MobileNetV3-Large | 0.706 | 63.3 [49.8, 75.4] | 0.654 | 64.5 | 2 |
+| PDRAW-wave | ResNet50 | 0.755 | 67.3 [50.9, 81.2] | 0.633 | 68.5 | 2 |
+| PDRAW-wave | VGG16 | 0.735 | 67.0 [57.0, 76.4] | 0.631 | 66.6 | 3 |
+| PDRAW-wave | EfficientNet-B0 | 0.794 | 72.4 [60.5, 82.5] | 0.720 | 72.3 | 1 |
+| PDRAW-wave | MobileNetV3-Large | 0.686 | 63.3 [49.1, 75.8] | 0.702 | 66.3 | 4 |
+| HandPD-spiral | ResNet50 | 0.912 | 70.9 [65.4, 76.4] | 0.697 | 72.9 | 4 |
+| HandPD-spiral | VGG16 | 0.843 | 73.9 [64.2, 82.2] | 0.621 | 70.7 | 2 |
+| HandPD-spiral | EfficientNet-B0 | 0.886 | 71.8 [66.6, 76.5] | 0.567 | 67.2 | 3 |
+| HandPD-spiral | MobileNetV3-Large | 0.843 | 77.0 [64.1, 86.9] | 0.733 | 77.8 | 1 |
+| HandPD-meander | ResNet50 | 0.815 | 75.4 [58.4, 87.0] | 0.521 | 73.6 | 2 |
+| HandPD-meander | VGG16 | 0.826 | 75.8 [55.8, 88.7] | 0.745 | 77.1 | 1 |
+| HandPD-meander | EfficientNet-B0 | 0.803 | 68.4 [54.1, 78.0] | 0.636 | 65.7 | 3 |
+| HandPD-meander | MobileNetV3-Large | 0.809 | 68.4 [52.0, 79.6] | 0.775 | 69.1 | 3 |
 
 
 <!-- Table 7 -->
@@ -243,7 +243,7 @@
 | HandPD-meander | EfficientNet-B0 | MobileNetV3-Large | +0.0 [-2.7, +2.8] | 1.000 |
 | HandPD-meander | EfficientNet-B0 | ResNet50 | -6.9 [-10.4, -3.2] | 0.010 |
 | HandPD-meander | EfficientNet-B0 | VGG16 | -7.3 [-11.9, -1.2] | 0.078 |
-| HandPD-meander | MobileNetV3-Large | ResNet50 | -6.9 [-9.9, -3.7] | 0.000 |
+| HandPD-meander | MobileNetV3-Large | ResNet50 | -6.9 [-9.9, -3.7] | <0.001 |
 | HandPD-meander | MobileNetV3-Large | VGG16 | -7.3 [-11.8, -2.5] | 0.016 |
 | HandPD-meander | ResNet50 | VGG16 | -0.4 [-4.5, +4.1] | 1.000 |
 
@@ -253,19 +253,19 @@
 
 | Configuration | Model | PRS-C (reference weights) | Rank | P(rank 1) | Mean rank | 5th pct | 95th pct |
 |---|---|---|---|---|---|---|---|
-| PDRAW-spiral | ResNet50 | 69.800 | 1 | 1.000 | 0.000 | 0 | 0 |
-| PDRAW-spiral | VGG16 | 52.600 | 4 | 0.000 | 3.000 | 3 | 3 |
-| PDRAW-spiral | EfficientNet-B0 | 62.100 | 3 | 0.000 | 1.730 | 1 | 2 |
-| PDRAW-spiral | MobileNetV3-Large | 64.500 | 2 | 0.000 | 1.270 | 1 | 2 |
-| PDRAW-wave | ResNet50 | 68.500 | 2 | 0.000 | 1.400 | 1 | 2 |
-| PDRAW-wave | VGG16 | 66.600 | 3 | 0.000 | 2.690 | 2 | 3 |
-| PDRAW-wave | EfficientNet-B0 | 72.300 | 1 | 1.000 | 0.000 | 0 | 0 |
-| PDRAW-wave | MobileNetV3-Large | 66.300 | 4 | 0.000 | 1.910 | 1 | 3 |
-| HandPD-spiral | ResNet50 | 72.900 | 2 | 0.000 | 1.080 | 1 | 2 |
-| HandPD-spiral | VGG16 | 70.700 | 3 | 0.000 | 1.920 | 1 | 2 |
-| HandPD-spiral | EfficientNet-B0 | 67.200 | 4 | 0.000 | 2.990 | 3 | 3 |
-| HandPD-spiral | MobileNetV3-Large | 77.800 | 1 | 1.000 | 0.000 | 0 | 0 |
-| HandPD-meander | ResNet50 | 73.600 | 2 | 0.145 | 1.520 | 0 | 3 |
-| HandPD-meander | VGG16 | 77.100 | 1 | 0.805 | 0.190 | 0 | 1 |
-| HandPD-meander | EfficientNet-B0 | 65.700 | 4 | 0.000 | 2.780 | 2 | 3 |
-| HandPD-meander | MobileNetV3-Large | 69.100 | 3 | 0.050 | 1.500 | 1 | 2 |
+| PDRAW-spiral | ResNet50 | 69.8 | 1 | 1.000 | 1.000 | 1 | 1 |
+| PDRAW-spiral | VGG16 | 52.6 | 4 | 0.000 | 4.000 | 4 | 4 |
+| PDRAW-spiral | EfficientNet-B0 | 62.1 | 3 | 0.000 | 2.730 | 2 | 3 |
+| PDRAW-spiral | MobileNetV3-Large | 64.5 | 2 | 0.000 | 2.270 | 2 | 3 |
+| PDRAW-wave | ResNet50 | 68.5 | 2 | 0.000 | 2.400 | 2 | 3 |
+| PDRAW-wave | VGG16 | 66.6 | 3 | 0.000 | 3.690 | 3 | 4 |
+| PDRAW-wave | EfficientNet-B0 | 72.3 | 1 | 1.000 | 1.000 | 1 | 1 |
+| PDRAW-wave | MobileNetV3-Large | 66.3 | 4 | 0.000 | 2.910 | 2 | 4 |
+| HandPD-spiral | ResNet50 | 72.9 | 2 | 0.000 | 2.080 | 2 | 3 |
+| HandPD-spiral | VGG16 | 70.7 | 3 | 0.000 | 2.920 | 2 | 3 |
+| HandPD-spiral | EfficientNet-B0 | 67.2 | 4 | 0.000 | 3.990 | 4 | 4 |
+| HandPD-spiral | MobileNetV3-Large | 77.8 | 1 | 1.000 | 1.000 | 1 | 1 |
+| HandPD-meander | ResNet50 | 73.6 | 2 | 0.145 | 2.520 | 1 | 4 |
+| HandPD-meander | VGG16 | 77.1 | 1 | 0.805 | 1.190 | 1 | 2 |
+| HandPD-meander | EfficientNet-B0 | 65.7 | 4 | 0.000 | 3.780 | 3 | 4 |
+| HandPD-meander | MobileNetV3-Large | 69.1 | 3 | 0.050 | 2.500 | 2 | 3 |
