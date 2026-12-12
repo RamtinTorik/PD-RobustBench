@@ -54,8 +54,19 @@ class GradCAM:
         self._bh.remove()
 
 
-def overlay_heatmap(img_rgb: np.ndarray, cam: np.ndarray, alpha: float = 0.45) -> np.ndarray:
-    """Blend a [0,1] CAM onto the original RGB image with the JET colormap."""
-    cam_u8 = np.uint8(255 * cam)
+def overlay_heatmap(img_rgb: np.ndarray, cam: np.ndarray, alpha: float = 0.45,
+                    neutral: bool = True) -> np.ndarray:
+    """Blend a [0,1] CAM onto the drawing with the JET colormap.
+
+    With ``neutral=True`` the drawing is converted to grey first.  The paper of
+    these scans has a blue tint, and at 45% opacity that tint reads as a cyan
+    patch wherever the map is near zero, which looks like a warping artifact but
+    is only the background colour; a neutral background removes the ambiguity.
+    """
+    cam_u8 = np.uint8(np.clip(255 * cam, 0, 255))
     heat = cv2.applyColorMap(cam_u8, cv2.COLORMAP_JET)[:, :, ::-1]  # BGR->RGB
-    return np.uint8(alpha * heat + (1 - alpha) * img_rgb)
+    if neutral:
+        grey = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
+        img_rgb = np.repeat(grey[:, :, None], 3, axis=2)
+    blend = alpha * heat + (1 - alpha) * img_rgb
+    return np.clip(blend, 0, 255).astype(np.uint8)

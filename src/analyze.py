@@ -188,11 +188,18 @@ def table_families():
             clean_bacc = d["y_pred"][clean]
             bmat = boot_bacc_matrix(d["y"], d["y_pred"], d["subj"])
             per_cond = bmat.mean(axis=1)
+            # threshold-free companion to the fixed-threshold balanced accuracy:
+            # ROC-AUC uses the probabilities directly, so it cannot be moved by
+            # the probability shift that corruption induces (Reviewer 1, #6)
+            from sklearn.metrics import roc_auc_score
+            auc_clean = float(roc_auc_score(d["y"], d["probs"][clean]))
             for fam, spec in CORRUPTIONS.items():
                 idx = [i for i, (f, _l) in enumerate(d["conds"]) if f == fam]
                 if not idx:
                     continue
                 abs_bacc = float(np.mean(per_cond[idx]))
+                auc_fam = float(np.mean([roc_auc_score(d["y"], d["probs"][i])
+                                         for i in idx]))
                 from sklearn.metrics import balanced_accuracy_score
                 base = balanced_accuracy_score(d["y"], clean_bacc)
                 rel = float(np.mean([relative_drop(base, per_cond[i]) for i in idx]))
@@ -208,6 +215,9 @@ def table_families():
                              "bacc_clean": round(base, 4),
                              "bacc_family": round(abs_bacc, 4),
                              "retention": round(ratio, 4),
+                             "auc_clean": round(auc_clean, 4),
+                             "auc_family": round(auc_fam, 4),
+                             "auc_retention": round(auc_fam / auc_clean, 4),
                              "bacc_retained": round(abs_bacc, 4),
                              "rel_degradation": round(rel, 4)})
     df = pd.DataFrame(rows)
@@ -282,14 +292,25 @@ def table_scores():
                 es = float(np.nanmean(es_by_cond))
 
             from sklearn.metrics import f1_score, balanced_accuracy_score
+            from sklearn.metrics import roc_auc_score
             f1s = np.array([f1_score(d["y"], d["y_pred"][i], zero_division=0)
                             for i in corrupted])
             baccs = np.array([balanced_accuracy_score(d["y"], d["y_pred"][i])
                               for i in corrupted])
+            # threshold-free: the same conclusions must hold when the operating
+            # point is not fixed, because corruption shifts the score
+            # distribution and a fixed validation threshold may no longer be
+            # optimal
+            auc_clean = float(roc_auc_score(d["y"], d["probs"][clean_idx]))
+            auc_corr = float(np.mean([roc_auc_score(d["y"], d["probs"][i])
+                                      for i in corrupted]))
             comp = composite_score(baccs, f1s, es_by_cond)
             clean_bacc = float(balanced_accuracy_score(d["y"], d["y_pred"][clean_idx]))
             rows.append({"dataset": dtype, "model": model,
                          "clean_bacc": round(clean_bacc, 3),
+                         "auc_clean": round(auc_clean, 3),
+                         "auc_corrupted": round(auc_corr, 3),
+                         "auc_retention": round(auc_corr / auc_clean, 3),
                          "PRS_P": round(prs_p, 1), "PRS_P_lo": round(lo, 1),
                          "PRS_P_hi": round(hi, 1),
                          "expl_stability": None if np.isnan(es) else round(es, 3),

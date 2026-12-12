@@ -15,6 +15,7 @@ import glob
 
 import matplotlib
 matplotlib.use("Agg")
+import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -73,7 +74,7 @@ def fig_corruption_grid():
     for ax, fam in zip(axes[1:], fams):
         out, _ = apply_corruption(base, fam, 3, key=path)
         ax.imshow(out)
-        ax.set_title(f"{fam} L3", fontsize=5.5)
+        ax.set_title(f"{fam.replace('_', ' ')} L3", fontsize=5.5)
         ax.axis("off")
     for ax in axes[len(fams) + 1:]:
         ax.axis("off")
@@ -105,7 +106,7 @@ def fig_severity_curves():
                 ax.plot(m.level, m.balanced_accuracy, marker="o", ms=2, lw=1,
                         color=COLORS[model],
                         ls="-" if dtype.startswith("pdraw") else "--")
-        ax.set_title(fam, fontsize=6)
+        ax.set_title(fam.replace("_", " "), fontsize=6)
         ax.set_xticks([1, 2, 3, 4, 5])
         ax.set_ylim(0.3, 1.0)
         ax.grid(alpha=0.25, lw=0.4)
@@ -128,9 +129,9 @@ def fig_heatmap():
     if not p.exists():
         return
     df = pd.read_csv(p)
-    fig, axes = plt.subplots(1, 4, figsize=(7.2, 3.0))
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 3.1), sharey=True)
     im = None
-    for ax, dtype in zip(axes, DATASETS):
+    for j, (ax, dtype) in enumerate(zip(axes, DATASETS)):
         sub = df[df.dataset == dtype]
         if sub.empty:
             ax.axis("off")
@@ -140,12 +141,19 @@ def fig_heatmap():
         piv = piv.reindex([m for m in MODELS if m in piv.index])
         im = ax.imshow(piv.values, cmap="Reds", vmin=-0.1, vmax=0.6, aspect="auto")
         ax.set_xticks(range(len(piv.columns)))
-        ax.set_xticklabels(piv.columns, rotation=90, fontsize=5)
+        ax.set_xticklabels([c.replace("_", " ") for c in piv.columns],
+                           rotation=90, fontsize=5)
+        # the model axis is shared, so it is labelled once, on the left panel,
+        # where it cannot collide with the neighbouring heatmap
         ax.set_yticks(range(len(piv.index)))
-        ax.set_yticklabels([MODEL_LABEL[m] for m in piv.index], fontsize=5)
+        if j == 0:
+            ax.set_yticklabels([MODEL_LABEL[m] for m in piv.index], fontsize=6)
         ax.set_title(DATASET_LABEL[dtype], fontsize=7)
+        ax.tick_params(axis="y", length=0)
     if im is not None:
-        fig.colorbar(im, ax=axes, fraction=0.015, label="relative degradation")
+        fig.colorbar(im, ax=axes, fraction=0.015, pad=0.01,
+                     label="relative degradation")
+    fig.subplots_adjust(wspace=0.08)
     save(fig, "fig4_degradation_heatmap.png")
 
 
@@ -154,24 +162,48 @@ def fig_scores():
     if not p.exists():
         return
     df = pd.read_csv(p)
-    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.2), sharey=True)
-    for ax, dtype in zip(axes, DATASETS):
-        sub = df[df.dataset == dtype].sort_values("PRS_P")
+    # a fixed model order on the y axis for every panel: sorting each panel
+    # independently while sharing the axis would print one panel's labels on
+    # all four, which is what made the previous version wrong
+    order = [m for m in MODELS]
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.3), sharey=True)
+    for j, (ax, dtype) in enumerate(zip(axes, DATASETS)):
+        sub = df[df.dataset == dtype].set_index("model").reindex(order).dropna(
+            subset=["PRS_P"]).reset_index()
         if sub.empty:
             ax.axis("off")
             continue
         y = np.arange(len(sub))
         ax.errorbar(sub.PRS_P, y,
                     xerr=[sub.PRS_P - sub.PRS_P_lo, sub.PRS_P_hi - sub.PRS_P],
-                    fmt="o", ms=3, lw=0.8, capsize=2, color="#333333")
+                    fmt="o", ms=3.5, lw=0.8, capsize=2, color="#333333")
         ax.set_yticks(y)
-        ax.set_yticklabels([MODEL_LABEL[m] for m in sub.model], fontsize=6)
+        if j == 0:
+            ax.set_yticklabels([MODEL_LABEL[m] for m in sub.model], fontsize=6.5)
         ax.set_title(DATASET_LABEL[dtype], fontsize=7)
         ax.set_xlim(30, 100)
+        ax.set_ylim(-0.6, len(sub) - 0.4)
         ax.grid(axis="x", alpha=0.25, lw=0.4)
-    axes[0].set_xlabel("PRS-P  (mean corrupted balanced accuracy x 100)")
-    fig.tight_layout()
+    fig.supxlabel("PRS-P  (mean corrupted balanced accuracy \u00d7 100)",
+                  fontsize=7, y=0.02)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     save(fig, "fig5_robustness_scores.png")
+
+
+def _ink_canvas(img):
+    """White canvas with the drawing's ink in dark grey.
+
+    The two map rows of Figure 6 are drawn on this identical canvas, so the only
+    thing that can differ between them is the reference frame of the map.  Drawn
+    over the photographs instead, the paper tint and the amount of remaining ink
+    change the apparent colour of a zero-valued map pixel and look like a
+    warping artefact that is not there.
+    """
+    grey = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+    thr, _ = cv2.threshold(grey, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    canvas = np.full_like(img, 255)
+    canvas[grey < thr] = 60
+    return canvas
 
 
 def fig_gradcam():
@@ -190,24 +222,32 @@ def fig_gradcam():
     items = [it for it in list_items("handpd_spiral", "test") if it[1] == 1][:1]
     path = items[0][0]
     base = load_resized(path, IMG_SIZE)
+    canvas = _ink_canvas(base)
     cam_clean = engine(to_tensor([base]))
 
     cases = [("rotation", 5), ("perspective", 5), ("stroke_thinning", 3), ("jpeg", 5)]
     fig, axes = plt.subplots(3, len(cases) + 1, figsize=(7.2, 4.4))
     axes[0, 0].imshow(base)
-    axes[0, 0].set_title("clean", fontsize=7)
-    axes[1, 0].imshow(overlay_heatmap(base, cam_clean))
+    axes[0, 0].set_title("clean input", fontsize=7)
+    axes[1, 0].imshow(overlay_heatmap(canvas, cam_clean, alpha=0.55))
     axes[1, 0].set_title("clean Grad-CAM", fontsize=7)
+    axes[2, 0].axis("off")
     for j, (fam, lvl) in enumerate(cases, start=1):
         out, info = apply_corruption(base, fam, lvl, key=path)
         cam_c = engine(to_tensor([out]))
-        aligned = warp_to_clean(cam_c, info.get("G"), (IMG_SIZE, IMG_SIZE))
+        G = info.get("G")
+        aligned = warp_to_clean(cam_c, G, (IMG_SIZE, IMG_SIZE))
+        if G is None:
+            # no geometric transform: the aligned map must be bit-identical, and
+            # the figure asserts it instead of leaving the reader to guess
+            assert np.abs(aligned - cam_c).max() < 1e-6, fam
         axes[0, j].imshow(out)
-        axes[0, j].set_title(f"{fam} L{lvl}", fontsize=6.5)
-        axes[1, j].imshow(overlay_heatmap(out, cam_c))
+        axes[0, j].set_title(f"{fam.replace('_', ' ')} L{lvl}", fontsize=6.5)
+        axes[1, j].imshow(overlay_heatmap(canvas, cam_c, alpha=0.55))
         axes[1, j].set_title("as computed", fontsize=6.5)
-        axes[2, j].imshow(overlay_heatmap(base, aligned))
-        axes[2, j].set_title("warped to clean frame", fontsize=6.5)
+        axes[2, j].imshow(overlay_heatmap(canvas, aligned, alpha=0.55))
+        axes[2, j].set_title("warped to clean frame" if G is not None
+                             else "identity: no warp needed", fontsize=6.5)
     for ax in axes.ravel():
         ax.axis("off")
     fig.tight_layout()
@@ -220,34 +260,58 @@ def fig_attribution():
     if not p.exists():
         return
     df = pd.read_csv(p)
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.2))
-    width = 0.25
-    labels_done = False
-    for i, dtype in enumerate(("pdraw_spiral", "handpd_spiral")):
-        sub = df[df.dataset == dtype]
+    # one column per configuration, one row per metric: every configuration is
+    # shown, no panel overlaps another, and each axis carries its own model
+    # labels so no shared-axis mislabelling is possible
+    fig, axes = plt.subplots(3, 4, figsize=(7.2, 5.4), sharey="row",
+                             gridspec_kw={"height_ratios": [1.15, 1, 1]})
+    short = {m: MODEL_LABEL[m].replace("EfficientNet-B0", "EffNet-B0")
+             .replace("MobileNetV3-Large", "MobileNetV3") for m in MODELS}
+    for j, dtype in enumerate(DATASETS):
+        sub = df[df.dataset == dtype].set_index("model").reindex(
+            [m for m in MODELS if m in set(df[df.dataset == dtype].model)])
+        sub = sub.dropna(subset=["mass_inner"])
         if sub.empty:
+            for i in range(3):
+                axes[i, j].axis("off")
             continue
         x = np.arange(len(sub))
-        for k, (col, lab) in enumerate([("mass_inner", "inner turn"),
-                                        ("mass_mid", "middle"),
-                                        ("mass_outer", "outer turn")]):
-            axes[0].bar(x + (k - 1) * width, sub[col], width, label=lab)
-        axes[1].bar(x + (i - 0.5) * 0.35, sub.thickness_bias, 0.35,
-                    label=DATASET_LABEL[dtype])
-        axes[2].bar(x + (i - 0.5) * 0.35, sub.faithfulness_gap, 0.35,
-                    label=DATASET_LABEL[dtype])
-        if not labels_done:
-            axes[1].set_xticks(range(len(sub)))
-            axes[1].set_xticklabels([MODEL_LABEL[m] for m in sub.model],
-                                    rotation=45, ha="right", fontsize=5)
-            labels_done = True
-    axes[0].set_title("evidence mass by region", fontsize=7)
-    axes[0].legend(frameon=False, fontsize=5)
-    axes[1].set_title("stroke-thickness bias", fontsize=7)
-    axes[1].axhline(0, color="k", lw=0.5)
-    axes[2].set_title("deletion gap (top - random)", fontsize=7)
-    axes[2].axhline(0, color="k", lw=0.5)
-    fig.tight_layout()
+        bottom = np.zeros(len(sub))
+        for col, lab, colr in (("mass_inner", "inner third", "#c6dbef"),
+                               ("mass_mid", "middle third", "#6baed6"),
+                               ("mass_outer", "outer third", "#2171b5")):
+            axes[0, j].bar(x, sub[col].values, 0.7, bottom=bottom, label=lab,
+                           color=colr, edgecolor="white", lw=0.4)
+            bottom += sub[col].values
+        axes[0, j].set_title(DATASET_LABEL[dtype], fontsize=7)
+        if j == 0:
+            axes[0, j].set_ylabel("map mass on ink", fontsize=7)
+        axes[1, j].bar(x, sub.thickness_bias.values, 0.6, color="#333333")
+        axes[1, j].axhline(0, color="k", lw=0.6)
+        if j == 0:
+            axes[1, j].set_ylabel("thickness bias (px)", fontsize=7)
+        axes[2, j].bar(x, sub.faithfulness_gap.values, 0.6, color="#807dba")
+        axes[2, j].axhline(0, color="k", lw=0.6)
+        if j == 0:
+            axes[2, j].set_ylabel("deletion gap", fontsize=7)
+        for i in range(3):
+            axes[i, j].set_xticks(x)
+            axes[i, j].set_xticklabels([short[m] for m in sub.index],
+                                       rotation=45, ha="right", fontsize=5.5)
+            axes[i, j].tick_params(axis="x", length=2)
+    # row scales are shared, so they are set once from the full data range:
+    # a per-panel autoscale would make a 0.006 px thickness bias look as large
+    # as a 0.03 px one, and clipping the shared axis would hide a bar
+    tot = (df.mass_inner + df.mass_mid + df.mass_outer)
+    axes[0, 0].set_ylim(0, float(tot.max()) * 1.12)
+    tb = df.thickness_bias
+    axes[1, 0].set_ylim(float(tb.min()) - 0.005, float(tb.max()) + 0.005)
+    fg = df.faithfulness_gap
+    axes[2, 0].set_ylim(float(fg.min()) - 0.03, float(fg.max()) + 0.03)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False,
+               fontsize=6.5, bbox_to_anchor=(0.5, 1.005))
+    fig.tight_layout(rect=(0, 0, 1, 0.955), h_pad=0.6, w_pad=0.4)
     save(fig, "fig7_attribution.png")
 
 

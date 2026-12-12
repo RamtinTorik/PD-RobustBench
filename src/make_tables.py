@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import TABLES_DIR, DATASET_LABEL, MODEL_LABEL, CORRUPTIONS
+from config import TABLES_DIR, DATASET_LABEL, MODEL_LABEL, CORRUPTIONS, CORE_FAMILIES
 
 OUT = TABLES_DIR / "manuscript_tables.md"
 FACTS = TABLES_DIR / "facts.md"
@@ -96,21 +96,30 @@ def t2():
     rows = []
     for fam, g in d.groupby("family", sort=False):
         spec = CORRUPTIONS[fam]
+        ink = g.rel_ink_change.tolist()
         rows.append({
-            "Family": fam, "Kind": spec["kind"],
+            "Family": flab(fam), "Kind": spec["kind"],
             "Severity 1 to 5": ", ".join(str(x) for x in spec["levels"]),
             "Unit": spec["unit"],
             "PSNR L1 to L5 (dB)": " / ".join(f"{x:.1f}" for x in g.psnr_db),
             "SSIM L5": f"{g.ssim.iloc[-1]:.3f}",
+            "Ink change L1 to L5 (%)": f"{100 * ink[0]:+.1f} to {100 * ink[-1]:+.1f}",
         })
     df = pd.DataFrame(rows)
     fact("n_families", len(df))
     fact("n_conditions", len(d))
+    # the ink column is what Section 4.3 refers to when it says that the stroke
+    # families change the mass of the ink monotonically
+    for fam in ("stroke_thinning", "stroke_thickening"):
+        s = d[d.family == fam].rel_ink_change
+        fact(f"ink_{fam}_l1", f"{100 * s.iloc[0]:+.1f}")
+        fact(f"ink_{fam}_l5", f"{100 * s.iloc[-1]:+.1f}")
     return (f"**Table 2.** The {len(df)} corruption families with monotonic severities, "
             "explicit units, and the distortion actually produced on the test "
-            "images (mean PSNR per severity, SSIM at severity 5). PSNR decreases "
-            "monotonically with severity for every family, which is asserted by "
-            "the analysis code.\n\n" + md_table(df))
+            "images (mean PSNR per severity, SSIM at severity 5, and the relative "
+            "change in total ink mass from severity 1 to severity 5). PSNR "
+            "decreases monotonically with severity for every family, which is "
+            "asserted by the analysis code.\n\n" + md_table(df))
 
 
 def t3():
@@ -125,7 +134,7 @@ def t3():
     out = d[["dataset", "model", "Balanced accuracy [95% CI]", "auc", "n",
              "n_subjects"]]
     out.columns = ["Configuration", "Model", "Balanced accuracy [95% CI]",
-                   "ROC-AUC", "Images", "Subjects"]
+                   "ROC-AUC", "Images", "Clusters (participants)"]
     for _, r in d.iterrows():
         fact(f"clean_bacc_{r.dataset}_{r.model}",
              f"{r.balanced_accuracy:.3f} [{r.bacc_lo:.3f}, {r.bacc_hi:.3f}]")
@@ -136,7 +145,11 @@ def t3():
     return ("**Table 3.** Clean test performance (positive class = PD; decision "
             "threshold selected on the subject-grouped validation split). "
             "Intervals are 95% percentile intervals from a subject-level cluster "
-            "bootstrap with 2000 resamples.\n\n" + md_table(out))
+            "bootstrap with 2000 resamples. *Clusters (participants)* is the "
+            "number of resampling units, not the number of participants: PDRAW "
+            "has 28 participants but its filenames yield 16 participant codes, "
+            "and the code is the resampling unit (Section 3.5), so PDRAW "
+            "intervals are conservative.\n\n" + md_table(out))
 
 
 def t4():
@@ -145,23 +158,26 @@ def t4():
         return ""
     d["dataset"] = d.dataset.map(lab)
     d["model"] = d.model.map(mlab)
-    d["PRS-P (mean +/- SD)"] = [f"{a:.1f} +/- {b:.1f}" for a, b in
+    d["PRS-P (mean ± SD)"] = [f"{a:.1f} ± {b:.1f}" for a, b in
                                 zip(d.PRS_P_mean, d.PRS_P_sd)]
-    d["Clean BalAcc (mean +/- SD)"] = [f"{a:.3f} +/- {b:.3f}" for a, b in
+    d["Clean BalAcc (mean ± SD)"] = [f"{a:.3f} ± {b:.3f}" for a, b in
                                        zip(d.clean_mean, d.clean_sd)]
-    out = d[["dataset", "model", "PRS-P (mean +/- SD)", "Clean BalAcc (mean +/- SD)"]]
-    out.columns = ["Configuration", "Model", "PRS-P (mean +/- SD)",
-                   "Clean balanced accuracy (mean +/- SD)"]
+    out = d[["dataset", "model", "PRS-P (mean ± SD)", "Clean BalAcc (mean ± SD)"]]
+    out.columns = ["Configuration", "Model", "PRS-P (mean ± SD)",
+                   "Clean balanced accuracy (mean ± SD)"]
     fact("seed_sd_min", f"{d.PRS_P_sd.min():.1f}")
     fact("seed_sd_max", f"{d.PRS_P_sd.max():.1f}")
     ncond = int(d.n_conditions.max()) if "n_conditions" in d else 0
     fact("SEED_N_CONDITIONS", ncond)
+    core = ", ".join(flab(f) for f in CORE_FAMILIES)
     return (f"**Table 4.** Variability over three training seeds (42/43/44) for "
             f"HandPD, scored on the {ncond} corrupted conditions that all three "
-            f"seeds share so that the spread reflects the seed and not the size "
-            f"of the corruption suite. PDRAW is not included because its "
-            f"variability is captured by the five cross-validation "
-            f"folds.\n\n" + md_table(out))
+            f"seeds share ({len(CORE_FAMILIES)} families at all five severities: "
+            f"{core}) so that the spread reflects the seed and not the size of "
+            f"the corruption suite; the remaining families were benchmarked at "
+            f"the canonical seed only. PDRAW is not included because its "
+            f"variability is captured by the five cross-validation folds.\n\n"
+            + md_table(out))
 
 
 def t5():
@@ -171,27 +187,28 @@ def t5():
     mean = d.groupby("family").agg(
         kind=("kind", "first"),
         bacc=("retention", "mean"),
+        auc=("auc_retention", "mean"),
         abs_bacc=("bacc_family", "mean"),
         rel=("rel_degradation", "mean"),
         worst=("retention", "min")).reset_index()
     mean = mean.sort_values("bacc")
-    out = mean[["family", "kind", "bacc", "abs_bacc", "worst", "rel"]].copy()
+    out = mean[["family", "kind", "bacc", "auc", "abs_bacc", "worst"]].copy()
     out["family"] = out.family.map(flab)
-    out.columns = ["Family", "Kind", "Mean retention", "Mean BalAcc",
-                   "Worst model", "Mean relative degradation"]
+    out.columns = ["Family", "Kind", "Mean retention", "AUC retention",
+                   "Mean BalAcc", "Worst model"]
     for _, r in mean.iterrows():
         fact(f"fam_{r.family}_bacc", f"{r.bacc:.3f}")
         fact(f"fam_{r.family}_rel", f"{r.rel:.3f}")
+        fact(f"fam_{r.family}_auc", f"{r.auc:.3f}")
     fact("worst_family", mean.iloc[0].family)
     fact("worst_family_bacc", f"{mean.iloc[0].bacc:.3f}")
     fact("best_family", mean.iloc[-1].family)
     fact("best_family_bacc", f"{mean.iloc[-1].bacc:.3f}")
     return ("**Table 5.** Balanced accuracy retained under each corruption family, "
             "averaged over severity levels and over the 16 model-configuration "
-            "combinations at the canonical seed. *Worst model* is the lowest "
-            "value any single model reached; relative degradation is reported "
-            "for comparison with the previous version and is not used as a "
-            "score.\n\n" + md_table(out))
+            "combinations at the canonical seed, with the same retention computed "
+            "from threshold-free ROC-AUC. *Worst model* is the lowest value any "
+            "single model reached.\n\n" + md_table(out))
 
 
 def t6():
@@ -203,26 +220,33 @@ def t6():
     d["PRS-P [95% CI]"] = [f"{a:.1f} [{b:.1f}, {c:.1f}]"
                            for a, b, c in zip(d.PRS_P, d.PRS_P_lo, d.PRS_P_hi)]
     out = d[["dataset", "model", "clean_bacc", "PRS-P [95% CI]",
-             "expl_stability", "PRS_C", "rank_PRSP"]].copy()
+             "auc_corrupted", "expl_stability", "PRS_C", "rank_PRSP"]].copy()
     out["PRS_C"] = [f"{v:.1f}" for v in d.PRS_C]
     out["rank_PRSP"] = [f"{int(v)}" for v in d.rank_PRSP]
     out.columns = ["Configuration", "Model", "Clean BalAcc", "PRS-P [95% CI]",
-                   "ES (aligned rho)", "PRS-C", "Rank"]
+                   "Corrupted ROC-AUC", "ES (aligned ρ)", "PRS-C",
+                   "Rank (by PRS-P)"]
     for _, r in out.iterrows():
         fact(f"prsp_{r.Configuration}_{r.Model}", r["PRS-P [95% CI]"])
     fact("prsp_min", f"{d.PRS_P.min():.1f}")
     fact("prsp_max", f"{d.PRS_P.max():.1f}")
+    fact("auc_corr_min", f"{d.auc_corrupted.min():.3f}")
+    fact("auc_corr_max", f"{d.auc_corrupted.max():.3f}")
+    fact("auc_corr_mean", f"{d.auc_corrupted.mean():.3f}")
+    fact("auc_ret_min", f"{d.auc_retention.min():.3f}")
+    fact("auc_ret_max", f"{d.auc_retention.max():.3f}")
     rho = d[["clean_bacc", "PRS_P"]].corr().iloc[0, 1]
     fact("corr_clean_prsp", f"{rho:.2f}")
     if d.expl_stability.notna().any():
         fact("es_min", f"{d.expl_stability.min():.3f}")
         fact("es_max", f"{d.expl_stability.max():.3f}")
         fact("es_mean", f"{d.expl_stability.mean():.3f}")
-    return ("**Table 6.** Predictive robustness (PRS-P: 100 x mean balanced "
-            f"accuracy over the {len(CORRUPTIONS) * 5} corrupted conditions, with 95% subject-level "
-            "bootstrap interval), explanation stability (ES: mean frame-aligned "
-            "Spearman correlation) and the optional composite PRS-C.\n\n"
-            + md_table(out))
+    return ("**Table 6.** Predictive robustness: PRS-P (100 × mean balanced "
+            f"accuracy over the {len(CORRUPTIONS) * 5} corrupted conditions, 95% "
+            "subject-level bootstrap interval), the same mean under threshold-free "
+            "ROC-AUC, explanation stability (ES) and the optional composite PRS-C. "
+            "*Rank (by PRS-P)* orders the four models within a configuration; "
+            "Table 12 ranks by PRS-C.\n\n" + md_table(out))
 
 
 def t7():
@@ -241,7 +265,7 @@ def t7():
                   else CORRUPTIONS[f]["kind"] if f in CORRUPTIONS else k)
                  for f, k in zip(g.family, g.kind)]
     g["family"] = g.family.map(flab)
-    g.columns = ["Family", "Kind", "Aligned rho", "Unaligned rho", "SSIM",
+    g.columns = ["Family", "Kind", "Aligned ρ", "Unaligned ρ", "SSIM",
                  "IoU@20%"]
     for _, r in raw.iterrows():
         fact(f"xai_{r.family}_aligned", f"{r.aligned:.3f}")
@@ -268,7 +292,7 @@ def t8():
     out = d[["dataset", "model", "mass_inner", "mass_mid", "mass_outer",
              "thickness_bias", "cam_rand_spearman", "delta_top", "delta_random"]]
     out.columns = ["Configuration", "Model", "Inner turn", "Middle", "Outer turn",
-                   "Thickness bias", "rho vs randomised", "Drop (top 10%)",
+                   "Thickness bias", "ρ vs randomised", "Drop (top 10%)",
                    "Drop (random 10%)"]
     fact("mass_outer_mean", f"{d.mass_outer.mean():.3f}")
     fact("mass_inner_mean", f"{d.mass_inner.mean():.3f}")
@@ -280,7 +304,7 @@ def t8():
             "are fractions of the normalised map falling in the inner, middle and "
             "outer part of the drawing. *Thickness bias* is the CAM-weighted mean "
             "stroke half-width minus the unweighted mean (positive = the model "
-            "prefers thicker strokes). *rho vs randomised* is the sanity check "
+            "prefers thicker strokes). *ρ vs randomised* is the sanity check "
             "against a re-initialised head. The last two columns are the "
             "faithfulness deletion test.\n\n" + md_table(out))
 
@@ -372,17 +396,44 @@ def t12():
     d["dataset"] = d.dataset.map(lab)
     d["model"] = d.model.map(mlab)
     out = d[["dataset", "model", "PRS_C_ref", "rank_ref", "prob_top1",
-             "mean_rank", "rank_p05", "rank_p95"]].copy()
+             "mean_rank", "rank_p05", "rank_p95", "tau_mean", "tau_p05",
+             "tau_p95"]].copy()
     out["PRS_C_ref"] = [f"{v:.1f}" for v in d.PRS_C_ref]
     out["rank_ref"] = [f"{int(v)}" for v in d.rank_ref]
     out["rank_p05"] = [f"{int(v)}" for v in d.rank_p05]
     out["rank_p95"] = [f"{int(v)}" for v in d.rank_p95]
+    out["Kendall τ [5th, 95th pct]"] = [
+        f"{a:.2f} [{b:.2f}, {c:.2f}]" for a, b, c in
+        zip(d.tau_mean, d.tau_p05, d.tau_p95)]
+    out = out[["dataset", "model", "PRS_C_ref", "rank_ref", "prob_top1",
+               "mean_rank", "rank_p05", "rank_p95",
+               "Kendall τ [5th, 95th pct]"]]
     out.columns = ["Configuration", "Model", "PRS-C (reference weights)",
-                   "Rank", "P(rank 1)", "Mean rank", "5th pct", "95th pct"]
+                   "Rank", "P(rank 1)", "Mean rank", "5th pct", "95th pct",
+                   "Kendall τ [5th, 95th pct]"]
     fact("dirichlet_prob_top1_max", f"{d.prob_top1.max():.2f}")
+    fact("dirichlet_prob_top1_min", f"{d.prob_top1.min():.3f}")
+    fact("dirichlet_prob_top1_mean", f"{d.prob_top1.mean():.3f}")
+    for ds, g in d.groupby("dataset"):
+        top = g[g.rank_ref == 1]
+        if len(top):
+            fact(f"dirichlet_prob_top1_{lab(ds)}", f"{top.prob_top1.iloc[0]:.3f}")
+        fact(f"dirichlet_tau_{lab(ds)}",
+             f"{g.tau_mean.iloc[0]:.2f} [{g.tau_p05.iloc[0]:.2f}, "
+             f"{g.tau_p95.iloc[0]:.2f}]")
+    leaders = d[d.rank_ref == 1].prob_top1
+    if len(leaders):
+        fact("dirichlet_prob_top1_leaders_mean", f"{leaders.mean():.3f}")
+        fact("dirichlet_prob_top1_leaders_min", f"{leaders.min():.3f}")
+    fact("dirichlet_tau_mean", f"{d.groupby('dataset').tau_mean.first().mean():.2f}")
+    fact("dirichlet_tau_min", f"{d.tau_p05.min():.2f}")
+    fact("dirichlet_tau_max", f"{d.tau_p95.max():.2f}")
     return ("**Table 12.** Rank stability of the composite score under 2000 "
             "Dirichlet(1,1,1) weight draws. *P(rank 1)* is the fraction of draws "
-            "in which the model attains the first rank.\n\n" + md_table(out))
+            "in which the model attains the first rank; *Kendall τ* is the rank "
+            "correlation between the reference-weight ordering and each draw, "
+            "summarised over the 2000 draws by its mean and its 5th and 95th "
+            "percentiles.\n\n" + md_table(out))
 
 
 def _pct(x):
@@ -435,6 +486,45 @@ def narrative():
             f"{names[f]} ({mean[f]:.2f})" for f in mean.index[:3]))
         fact("BEST_FAMILIES", ", ".join(
             f"{names[f]} ({mean[f]:.2f})" for f in mean.index[-3:][::-1]))
+
+        # ---- does the ordering survive a threshold-free metric? -----------
+        # Reviewer 1 (#6): a threshold chosen on clean validation data may not
+        # be optimal once corruption shifts the score distribution. ROC-AUC
+        # needs no threshold, so the family ordering and the model ordering are
+        # recomputed with it and compared rank-by-rank.
+        if "auc_retention" in d5 and d5.auc_retention.notna().any():
+            from scipy.stats import spearmanr
+            rhos = []
+            for _k, s in d5.dropna(subset=["retention", "auc_retention"]).groupby(
+                    ["dataset", "model"]):
+                if len(s) >= 4:
+                    r = spearmanr(s.retention, s.auc_retention).statistic
+                    if np.isfinite(r):
+                        rhos.append(r)
+            if rhos:
+                fact("AUC_FAMILY_RHO",
+                     f"{np.mean(rhos):.2f} (range {min(rhos):.2f} to "
+                     f"{max(rhos):.2f} over {len(rhos)} configurations)")
+            d6 = safe_read(TABLES_DIR / "table6_scores.csv")
+            if d6 is not None and len(d6) and "auc_corrupted" in d6:
+                rs = []
+                for _ds, g in d6.groupby("dataset"):
+                    if len(g) >= 3:
+                        r = spearmanr(g.PRS_P, g.auc_corrupted).statistic
+                        if np.isfinite(r):
+                            rs.append((DATASET_LABEL[_ds], r))
+                fact("AUC_PRSP_RHO", ", ".join(f"{d} {r:+.2f}" for d, r in rs))
+                n_neg = sum(1 for _d, r in rs if r < 0)
+                if n_neg:
+                    txt = (f"the model ordering under threshold-free ROC-AUC "
+                           f"agrees with the PRS-P ordering in {len(rs) - n_neg} "
+                           f"of {len(rs)} configurations and inverts in "
+                           f"{n_neg}")
+                else:
+                    txt = (f"the model ordering under threshold-free ROC-AUC "
+                           f"agrees with the PRS-P ordering in all {len(rs)} "
+                           f"configurations")
+                fact("AUC_PRSP_TEXT", txt)
 
         w = mean.index[0]
         fact("WORST_FAMILY", names[w])
@@ -614,13 +704,11 @@ def narrative():
                            "but modest: the maps are broad, and only part of the "
                            "most active region lies on the stroke.")
             else:
-                verdict = ("This is the negative result of the section: the most "
-                           "active pixels are no more likely to lie on the stroke "
-                           "than a randomly chosen pixel, so at the 7x7 resolution "
-                           "of the final stage Grad-CAM does not localise the "
-                           "evidence for these models. What follows is therefore a "
-                           "statement about the explanation method and the models, "
-                           "not evidence about motor content.")
+                verdict = ("The most active pixels are therefore no more likely "
+                           "to lie on the stroke than a random pixel, so at this "
+                           "resolution Grad-CAM does not localise the evidence: "
+                           "this is a statement about the method and the models, "
+                           "not about motor content.")
             fact("INK_TEXT", verdict)
         elif "mass_ink" in d8:
             fact("INK_MASS", _pct(d8.mass_ink.mean()))
@@ -629,10 +717,9 @@ def narrative():
         fact("THICKNESS_BIAS", f"{tb:+.3f}")
         if abs(tb) < 0.05:
             fact("THICKNESS_TEXT",
-                 f"At {tb:+.3f} pixels the bias is indistinguishable from zero, so "
+                 f"At {tb:+.3f} pixels the bias is indistinguishable from zero: "
                  "within the ink the models show no preference for thick or thin "
-                 "strokes. A micrographia-related cue would have produced a clear "
-                 "preference in one direction.")
+                 "strokes, whereas a micrographia-related cue would.")
         else:
             fact("THICKNESS_TEXT",
                  f"At {tb:+.3f} pixels the models weight "
@@ -676,9 +763,8 @@ def narrative():
                   "about what the models use.")
         else:
             mv = ("The maps neither concentrate on the stroke nor pass the "
-                  "deletion test, so this analysis does not license a motor "
-                  "interpretation of the saliency maps; what it establishes is a "
-                  "negative result about the localisation of these models.")
+                  "deletion test, so this does not license a motor reading of "
+                  "the saliency maps.")
         fact("MOTOR_VERDICT", mv)
 
         fact("REGION_TEXT",
@@ -697,11 +783,9 @@ def narrative():
                   f"the deletion test.")
         elif gap > 0.0:
             ft = (f"Deleting the 10% most active pixels reduces the PD probability "
-                  f"by {abs(gap):.3f} more than deleting a random 10% does, but the "
-                  f"sign is not consistent: the top deletion is worse in only "
-                  f"{pos} of {n8} configurations. The maps therefore do not pass "
-                  f"the deletion test in any usable sense, and we do not claim "
-                  f"that they do.")
+                  f"by {abs(gap):.3f} more than a random 10% does, but only in "
+                  f"{pos} of {n8} configurations, so the maps do not pass the "
+                  f"deletion test in any usable sense.")
         else:
             ft = (f"Deleting the 10% most active pixels does not reduce the PD "
                   f"probability more than deleting a random 10% does (a gap of "
@@ -745,8 +829,7 @@ def narrative():
                     f"the corrected comparisons are interpreted")
         fact("SEED_SD_TEXT",
              f"PRS-P varies by {d4.PRS_P_sd.min():.1f} to "
-             f"{d4.PRS_P_sd.max():.1f} points across seeds within the same "
-             f"configuration, " + tail + ".")
+             f"{d4.PRS_P_sd.max():.1f} points across seeds, " + tail + ".")
 
     d11 = safe_read(TABLES_DIR / "table11_paired.csv")
     if d11 is not None and len(d11):
@@ -787,6 +870,11 @@ def narrative():
             d_pp = 100 * (a - b)
             per = 100 * (piv["aug"] - piv["base"])
             n_up = int((per > 0).sum())
+            fact("AUG_POOLED_PP", f"{d_pp:+.2f}")
+            fact("AUG_MIN_PP", f"{per.min():+.1f}")
+            fact("AUG_MAX_PP", f"{per.max():+.1f}")
+            fact("AUG_N_UP", str(n_up))
+            fact("AUG_N", str(len(per)))
             # the photometric families are the control: the same augmentation
             # arm should help them, because rotation/shear/scaling is not what
             # they model
@@ -795,39 +883,29 @@ def narrative():
                                       values="bacc")
             pho_pp = 100 * float(pho_piv["aug"].mean() - pho_piv["base"].mean())
             if abs(d_pp) < 2.0:
-                verdict = ("Geometric augmentation therefore does not rescue the "
-                           "geometric families, and the degradation is closer "
-                           "to a loss of information than to a failure of "
-                           "training.")
+                verdict = ("The pooled change is a wash but not a null: the arm "
+                           "helps some backbones and destabilises others, so "
+                           "augmented fine-tuning is not a reliable remedy at "
+                           "this sample size.")
             elif d_pp > 0:
-                verdict = ("Geometric augmentation therefore does help, but it "
-                           "narrows the gap rather than closing it: the "
-                           "geometric families remain more fragile than the "
-                           "photometric ones.")
+                verdict = ("Augmentation therefore helps, but narrows the gap "
+                           "rather than closing it.")
             else:
-                verdict = ("Geometric augmentation therefore does not help here, "
-                           "which is consistent with the degradation being a "
-                           "loss of information rather than a failure of "
-                           "training.")
+                verdict = ("Augmentation therefore does not help, consistent with "
+                           "a loss of information rather than a training failure.")
             if pho_pp > 2.0:
-                control = (f" The same arm gains {pho_pp:+.1f} points on the "
-                           f"photometric families, which is the asymmetry a "
-                           f"control should show: the training change helps "
-                           f"against the corruptions it models and not against "
-                           f"the ones it does not. That gain exceeds the seed "
-                           f"spread of Table 4, so the asymmetry is unlikely to "
-                           f"be a training artefact.")
+                control = (f" It gains {pho_pp:+.1f} points on the photometric "
+                           f"families — the asymmetry a control should show.")
             else:
-                control = (f" The same arm moves the photometric families by "
-                           f"{pho_pp:+.1f} points, so the null result is not "
-                           f"specific to the geometric families.")
+                control = (f" It moves the photometric families by "
+                           f"{pho_pp:+.1f} points, so the result is not specific "
+                           f"to the geometric families.")
             fact("AUG_TEXT",
                  f"Averaged over the three geometric families, augmentation "
-                 f"changes balanced accuracy from {b:.4f} (base) to {a:.4f} "
-                 f"(aug), i.e. {d_pp:+.2f} percentage points. The mean does not "
-                 f"hide a consistent gain: per configuration the change runs "
-                 f"from {per.min():+.1f} to {per.max():+.1f} points and is "
-                 f"positive in {n_up} of {len(per)}. " + verdict + control)
+                 f"changes balanced accuracy from {b:.4f} to {a:.4f} "
+                 f"({d_pp:+.2f} points), but per configuration the change runs "
+                 f"from {per.min():+.1f} to {per.max():+.1f} and is positive in "
+                 f"{n_up} of {len(per)}. " + verdict + control)
 
     # ---- probes -----------------------------------------------------------
     d10 = safe_read(TABLES_DIR / "table10_probes.csv")
@@ -849,22 +927,17 @@ def narrative():
         rot = g.loc["rotation_neg", "mean"] if "rotation_neg" in g.index else 0.0
         verdict = []
         verdict.append(
-            "The mirror is effectively neutral, so the models are not using the "
-            "handedness of the stroke as a cue." if abs(mir) < 0.03 else
-            f"Mirroring moves the score by {abs(mir):.3f}, which is large enough "
-            "that stroke direction cannot be treated as irrelevant.")
+            "Mirroring is neutral, so handedness is not a cue." if abs(mir) < 0.03
+            else f"Mirroring moves the score by {abs(mir):.3f}, so stroke "
+                 "direction cannot be treated as irrelevant.")
         if abs(rot) < 0.03:
-            verdict.append("The two rotation directions behave the same, so the "
-                           "rotation result is a property of the angle and not of "
-                           "the direction.")
+            verdict.append("Both rotation directions behave the same, so the "
+                           "rotation result is a property of the angle.")
         else:
             verdict.append(
-                f"Reversing the direction is not symmetric: the same 25 degrees in "
-                f"the other direction costs {abs(rot):.3f} balanced accuracy, an "
-                f"order of magnitude more than the seed variability in Table 4. "
-                f"A model trained on one direction of tilt has therefore not "
-                f"learned rotation invariance, and rotation robustness measured "
-                f"in a single direction overstates it.")
+                f"Reversing the direction costs {abs(rot):.3f} balanced accuracy, "
+                f"an order of magnitude above the seed spread, so rotation "
+                f"robustness measured in one direction overstates it.")
         fact("PROBE_TEXT", "; ".join(parts) + ". " + " ".join(verdict))
 
     # ---- sentence tokens used in the reply letter -------------------------
@@ -952,7 +1025,7 @@ def narrative():
     if d12 is not None and len(d12) and "tau_mean" in d12:
         fact("DIRICHLET_INTERPRETATION",
              f"a random weight vector reproduces the reference ranking with a "
-             f"mean Kendall tau of {d12.tau_mean.mean():.2f} over 2000 draws, "
+             f"mean Kendall τ of {d12.tau_mean.mean():.2f} over 2000 draws, "
              f"and the leading model keeps the first rank in "
              f"{d12.prob_top1.max():.2f} of them")
 
@@ -975,7 +1048,7 @@ def narrative():
              f"the suite explained almost none of the ordering. Frame alignment "
              f"raised Grad-CAM agreement for the geometric corruptions from "
              f"{facts_value('XAI_UNALIGNED_GEO')} to "
-             f"{facts_value('XAI_ALIGNED_GEO')} Spearman rho. At the 7x7 "
+             f"{facts_value('XAI_ALIGNED_GEO')} Spearman ρ. At the 7 × 7 "
              f"resolution of the final convolutional stage the maps did not "
              f"localise the evidence to the stroke (enrichment "
              f"{facts_value('INK_ENRICHMENT')}) and did not pass the deletion "
