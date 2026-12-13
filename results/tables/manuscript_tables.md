@@ -11,7 +11,7 @@
 
 
 <!-- Table 2 -->
-**Table 2.** The 18 corruption families with monotonic severities, explicit units, and the distortion actually produced on the test images (mean PSNR per severity, SSIM at severity 5, and the relative change in total ink mass from severity 1 to severity 5). PSNR decreases monotonically with severity for every family, which is asserted by the analysis code.
+**Table 2.** The 18 corruption families with monotonic severities, explicit units, and the distortion actually produced on the test images (mean PSNR per severity, SSIM at severity 5, and the relative change in total ink mass from severity 1 to severity 5). PSNR decreases monotonically with severity for every family, which is asserted by the analysis code. Ink mass is the number of pixels darker than a reference threshold, the Otsu threshold of the clean image, so under the stroke families the column measures morphological ink removal or addition directly; under underexposure and shadow, global darkening pushes background paper pixels below that threshold and the column reports a large apparent increase (+410.4% and +288.2%) that reflects the threshold, not new ink.
 
 | Family | Kind | Severity 1 to 5 | Unit | PSNR L1 to L5 (dB) | SSIM L5 | Ink change L1 to L5 (%) |
 |---|---|---|---|---|---|---|

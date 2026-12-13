@@ -114,12 +114,24 @@ def t2():
         s = d[d.family == fam].rel_ink_change
         fact(f"ink_{fam}_l1", f"{100 * s.iloc[0]:+.1f}")
         fact(f"ink_{fam}_l5", f"{100 * s.iloc[-1]:+.1f}")
+        # magnitudes with a percent sign: the manuscript states the direction in
+        # words ("reduces ... by", "increases it by") so that a signed number is
+        # not read twice and no sentence carries a double negative
+        fact(f"ink_{fam}_l1_pct", f"{abs(100 * s.iloc[0]):.1f}%")
+        fact(f"ink_{fam}_l5_pct", f"{abs(100 * s.iloc[-1]):.1f}%")
     return (f"**Table 2.** The {len(df)} corruption families with monotonic severities, "
             "explicit units, and the distortion actually produced on the test "
             "images (mean PSNR per severity, SSIM at severity 5, and the relative "
             "change in total ink mass from severity 1 to severity 5). PSNR "
             "decreases monotonically with severity for every family, which is "
-            "asserted by the analysis code.\n\n" + md_table(df))
+            "asserted by the analysis code. Ink mass is the number of pixels "
+            "darker than a reference threshold, the Otsu threshold of the clean "
+            "image, so under the stroke families the column measures "
+            "morphological ink removal or addition directly; under underexposure "
+            "and shadow, global darkening pushes background paper pixels below "
+            "that threshold and the column reports a large apparent increase "
+            "(+410.4% and +288.2%) that reflects the threshold, not new ink.\n\n"
+            + md_table(df))
 
 
 def t3():
@@ -505,26 +517,37 @@ def narrative():
                 fact("AUC_FAMILY_RHO",
                      f"{np.mean(rhos):.2f} (range {min(rhos):.2f} to "
                      f"{max(rhos):.2f} over {len(rhos)} configurations)")
-            d6 = safe_read(TABLES_DIR / "table6_scores.csv")
-            if d6 is not None and len(d6) and "auc_corrupted" in d6:
-                rs = []
-                for _ds, g in d6.groupby("dataset"):
-                    if len(g) >= 3:
-                        r = spearmanr(g.PRS_P, g.auc_corrupted).statistic
-                        if np.isfinite(r):
-                            rs.append((DATASET_LABEL[_ds], r))
-                fact("AUC_PRSP_RHO", ", ".join(f"{d} {r:+.2f}" for d, r in rs))
-                n_neg = sum(1 for _d, r in rs if r < 0)
-                if n_neg:
-                    txt = (f"the model ordering under threshold-free ROC-AUC "
-                           f"agrees with the PRS-P ordering in {len(rs) - n_neg} "
-                           f"of {len(rs)} configurations and inverts in "
-                           f"{n_neg}")
-                else:
-                    txt = (f"the model ordering under threshold-free ROC-AUC "
-                           f"agrees with the PRS-P ordering in all {len(rs)} "
-                           f"configurations")
-                fact("AUC_PRSP_TEXT", txt)
+                # the abstract quotes the same quantity inside a parenthetical,
+                # so it needs a form that does not nest one bracket in another
+                fact("AUC_FAMILY_RHO_ABS",
+                     f"\u03c1 = {np.mean(rhos):.2f}; range {min(rhos):.2f}"
+                     f"\u2013{max(rhos):.2f} across {len(rhos)} configurations")
+                # Table S4 aggregates per family, so the range quoted next to it
+                # must be the range of the per-family means, not of the 288
+                # per-condition rows or of the 16 per-model ratios
+                fam_auc = d5.groupby("family").auc_retention.mean()
+                fact("auc_fam_ret_min", f"{fam_auc.min():.3f}")
+                fact("auc_fam_ret_max", f"{fam_auc.max():.3f}")
+                fact("auc_fam_ret_argmin",
+                     _fam_names()[fam_auc.idxmin()])
+                fact("auc_fam_ret_argmax",
+                     _fam_names()[fam_auc.idxmax()])
+                d6 = safe_read(TABLES_DIR / "table6_scores.csv")
+                if d6 is not None and len(d6) and "auc_corrupted" in d6:
+                    rs = []
+                    for _ds, g in d6.groupby("dataset"):
+                        if len(g) >= 3:
+                            r = spearmanr(g.PRS_P, g.auc_corrupted).statistic
+                            if np.isfinite(r):
+                                rs.append((DATASET_LABEL[_ds], r))
+                    # U+2212 minus so the printed value matches the manuscript;
+                    # only the sign is replaced, never the hyphens in a label
+                    fact("AUC_PRSP_RHO", ", ".join(
+                        f"{d} {'+' if r >= 0 else chr(0x2212)}{abs(r):.2f}"
+                        for d, r in rs))
+                    n_neg = sum(1 for _d, r in rs if r < 0)
+                    fact("AUC_PRSP_N_AGREE", str(len(rs) - n_neg))
+                    fact("AUC_PRSP_N", str(len(rs)))
 
         w = mean.index[0]
         fact("WORST_FAMILY", names[w])
@@ -569,7 +592,7 @@ def narrative():
              f"the geometric families, {km.get('photometric', float('nan')):.3f} "
              f"for the photometric and {km.get('stroke', float('nan')):.3f} for "
              f"the stroke families, a spread of only "
-             f"{100 * (km.max() - km.min()):.1f} percentage points")
+             f"{100 * (km.max() - km.min()):.1f} percentage points.")
         ink = [f for f in ("stroke_thinning", "low_resolution",
                            "stroke_thickening") if f in mean.index]
         mild = [f for f in ("underexposure", "shadow", "contrast_reduction",
@@ -597,15 +620,15 @@ def narrative():
         acq = [f for f in ("jpeg", "gaussian_blur", "impulse_noise",
                            "speckle_noise") if f in mean.index]
         fact("PHOTOMETRIC_TEXT",
-             ", ".join(f"{names[f]} {mean[f]:.2f}" for f in acq)
-             if acq else "not available")
+             (", ".join(f"{names[f]} {mean[f]:.2f}" for f in acq) + ".")
+             if acq else "not available.")
         fact("CONTRAST_TEXT",
              f"Contrast reduction retains "
              f"{mean.get('contrast_reduction', float('nan')):.2f} and "
              f"underexposure {mean.get('underexposure', float('nan')):.2f} of "
              f"clean balanced accuracy, against "
              f"{mean.get('rotation', float('nan')):.2f} for rotation and "
-             f"{mean.get('jpeg', float('nan')):.2f} for JPEG")
+             f"{mean.get('jpeg', float('nan')):.2f} for JPEG.")
         sh = mean.get("shadow", float("nan"))
         sh_rank = rank.get("shadow", 0)
         n_fam = len(mean)
@@ -616,7 +639,7 @@ def narrative():
             pos = (f"which places it {sh_rank}th of {n_fam} families, in the more "
                    f"damaging half of the suite")
         fact("SHADOW_TEXT",
-             f"shadow retains {sh:.2f} of clean balanced accuracy, {pos}")
+             f"Shadow retains {sh:.2f} of clean balanced accuracy, {pos}.")
 
 
         rot = mean.get("rotation", float("nan"))
@@ -792,6 +815,9 @@ def narrative():
                   f"{abs(gap):.3f}, worse in {pos} of {n8} configurations), so the "
                   f"maps do not pass the deletion test at this resolution.")
         fact("FAITH_TEXT", ft)
+        # the supplement places this sentence after a comma, where a capital
+        # letter would be wrong; the main text uses it at a sentence start
+        fact("FAITH_TEXT_LC", ft[0].lower() + ft[1:])
         fact("CAM_RAND", f"{d8.cam_rand_spearman.mean():.2f}")
 
     # ---- scores, seeds, paired tests, weights ----------------------------
@@ -950,10 +976,10 @@ def narrative():
                  f"accuracy and ranks {rank['rotation']} of {len(mean)} families")
         if "shadow" in mean.index:
             fact("SHADOW_CLAIM",
-                 f"shadow retains {mean['shadow']:.2f} and ranks "
+                 f"Shadow retains {mean['shadow']:.2f} and ranks "
                  f"{rank['shadow']} of {len(mean)} families, so the earlier "
                  f"statement that it was the second most damaging family is not "
-                 f"supported")
+                 f"supported.")
         rot, zc = mean.get("rotation", np.nan), mean.get("zoom_crop", np.nan)
         fact("ZOOM_VS_ROT_SHORT", f"{rot:.2f} for rotation and {zc:.2f} for zoom-crop")
     if d6 is not None and len(d6):
@@ -1023,11 +1049,19 @@ def narrative():
                     "sample, and the ranking is reported as unresolved")
         fact("PAIRED_SUMMARY", txt + ".")
     if d12 is not None and len(d12) and "tau_mean" in d12:
+        # the leader's probability is a per-configuration quantity: quoting the
+        # maximum over all rows (1.00) would contradict the per-configuration
+        # values (1.000, 1.000, 1.000, 0.805) quoted in the next sentence
+        leaders = d12[d12.rank_ref == 1]
+        p_lead = float(leaders.prob_top1.min())
+        n_full = int((leaders.prob_top1 >= 0.999).sum())
+        n_cfg = int(d12.dataset.nunique())
         fact("DIRICHLET_INTERPRETATION",
              f"a random weight vector reproduces the reference ranking with a "
              f"mean Kendall τ of {d12.tau_mean.mean():.2f} over 2000 draws, "
-             f"and the leading model keeps the first rank in "
-             f"{d12.prob_top1.max():.2f} of them")
+             f"and the reference leader keeps the first rank in all {n_full} of "
+             f"the {n_cfg} configurations and in {p_lead:.3f} of draws in the "
+             f"remaining one")
 
     # ---- abstract ---------------------------------------------------------
     needed = ("CLEAN_MIN", "CLEAN_MAX", "CLEAN_AUC_MAX", "WORST_FAMILIES",

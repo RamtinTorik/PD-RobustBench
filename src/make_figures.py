@@ -150,10 +150,18 @@ def fig_heatmap():
             ax.set_yticklabels([MODEL_LABEL[m] for m in piv.index], fontsize=6)
         ax.set_title(DATASET_LABEL[dtype], fontsize=7)
         ax.tick_params(axis="y", length=0)
+    # The colourbar gets its own axis outside the gridspec.  Attaching it to
+    # ``ax=axes`` made matplotlib steal width from the last panel, which put
+    # the bar on top of the rightmost family column (zoom crop) of
+    # HandPD-meander; an explicit cax with a reserved right margin cannot.
+    fig.subplots_adjust(left=0.105, right=0.845, top=0.90, bottom=0.30,
+                        wspace=0.12)
     if im is not None:
-        fig.colorbar(im, ax=axes, fraction=0.015, pad=0.01,
-                     label="relative degradation")
-    fig.subplots_adjust(wspace=0.08)
+        cax = fig.add_axes([0.872, 0.30, 0.011, 0.60])
+        cb = fig.colorbar(im, cax=cax)
+        cb.set_label("relative degradation", fontsize=6)
+        cb.ax.tick_params(labelsize=5.5, length=2, width=0.4)
+        cb.outline.set_linewidth(0.4)
     save(fig, "fig4_degradation_heatmap.png")
 
 
